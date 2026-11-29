@@ -15,6 +15,14 @@
 ```
 
 ---
+### 2026-11-29 — @Oussama — B4a — Evaluation harness on the stub
+**Goal:** Engine-independent evaluation harness (Precision@K, same-product Recall@K, MRR), validated on the stub before the real vectors exist.
+**Done:** eval/metrics.py (precision_at_k, hit_at_k, reciprocal_rank), eval/run_eval.py (category task + same-product task, JSON output in eval/results/, markdown table), tests/test_eval_metrics.py. Branch b4/eval-harness.
+**Findings / numbers:** Stub, full catalog, 200 queries, seed 42: P@1/5/10 = 0.100/0.099/0.103; R@1/5/10 = 0.000/0.005/0.005; MRR@10 = 0.001. This is chance level, so there is no leak (the query product is excluded from the candidates). Both models are identical because the stub ignores `model`.
+**Problems & fixes:** None.
+**Decisions:** Task 1 query = main image, relevant = same category, query product excluded. Task 2 query = a random extra view from product_images, relevant = that product. Missing result slots count as misses in P@K. Stub threshold set to 0 so the raw ranking is evaluated. Stub results are not committed.
+**Next:** Plug in the real engine in make_engine() once A3 exists. Add threshold calibration, text+image comparison and the failure analysis. Then B7 test queries.
+
 ### 2026-11-29 — @Oussama — B2b / B5 — Full catalog built, toys dropped, wireframes done
 **Goal:** Build the full catalog, settle the toys gap, and produce the wireframes.
 **Done:** B5: docs/wireframes (HTML + PDF, home/results/product/admin, desktop+mobile, M10 error states, API annotations), PR open. B2b: scripts/b2b_toys_check.py, b2b_counts.py, b2b_build_full.py, pack_full.py, tests/test_full_catalog.py. Merged Bilal's A1 PR #6 (embeddings contract + stub engine). Release data-full-v1.

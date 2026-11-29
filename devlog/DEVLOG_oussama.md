@@ -15,6 +15,14 @@
 ```
 
 ---
+### 2026-11-29 — @Oussama — B2b / B5 — Full catalog built, toys dropped, wireframes done
+**Goal:** Build the full catalog, settle the toys gap, and produce the wireframes.
+**Done:** B5: docs/wireframes (HTML + PDF, home/results/product/admin, desktop+mobile, M10 error states, API annotations), PR open. B2b: scripts/b2b_toys_check.py, b2b_counts.py, b2b_build_full.py, pack_full.py, tests/test_full_catalog.py. Merged Bilal's A1 PR #6 (embeddings contract + stub engine). Release data-full-v1.
+**Findings / numbers:** Toy-like listings: amazon.in 50, amazon.com 15, others <=16 (mostly video-game accessories, slime, pet toys). 8,927 usable candidates on amazon.com; cap 800/category gives 6,888 products and 16,780 images (all 256 px). Zip size: <fill in> MB.
+**Problems & fixes:** My wireframe commits landed on local main instead of the branch (checkout failed on a dirty PROGRESS.md); fixed by moving the branch pointer and resetting local main to origin/main.
+**Decisions:** Toys category dropped (does not exist in ABO). No marketplace pooling. Cap 800/category to avoid shoes dominating (23%). Full catalog ~6.9k, below the 15-20k scope target; recorded in SCOPE v1.3.
+**Next:** Read A1 (docs/CONTRACT_EMBEDDINGS.md + stub) and start B3a on it; kickoff + contracts-v1 tag (M0); B4 harness.
+
 ### 2026-11-25 — @Oussama — B2a — Tiny catalog (500 products) built, merged and released
 **Goal:** Build a balanced 500-product catalog from ABO with >=2 images per product, SQLite per CONTRACT_DB.md, and share it with Bilal.
 **Done:** scripts/b2a_explore.py (stream listings, stats), scripts/b2a_build_tiny.py (seeded sample, image extraction, DB fill), scripts/pack_tiny.py, tests/test_tiny_catalog.py (4 passed). B1 contracts PR and tiny-catalog PR merged. Catalog zipped and published as GitHub Release data-tiny-v1. Added docs/DATA.md and SCOPE v1.2 (CC BY 4.0, amazon.com) in branch b2/data-doc.

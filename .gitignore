@@ -41,3 +41,6 @@ data/*
 
 # The professor's assignment is not ours to publish
 Description_mini_projet*.pdf
+
+# Test-query images of unknown licence: not published in Git (manifest.csv stays tracked)
+docs/test_queries/**/*.jpg

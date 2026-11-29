@@ -23,10 +23,18 @@
 **Decisions:** Task 1 query = main image, relevant = same category, query product excluded. Task 2 query = a random extra view from product_images, relevant = that product. Missing result slots count as misses in P@K. Stub threshold set to 0 so the raw ranking is evaluated. Stub results are not committed.
 **Next:** Plug in the real engine in make_engine() once A3 exists. Add threshold calibration, text+image comparison and the failure analysis. Then B7 test queries.
 
+### 2026-11-29 — @Oussama — B3a — API core endpoints on the stub
+**Goal:** FastAPI app implementing docs/openapi.yaml on top of the stub engine, with server-side image validation and one test per error case.
+**Done:** api/ package (settings, errors, validation, repository, main) and tests/conftest.py + tests/test_api.py. Tests build their own temporary DB, so they run without the real catalog. Branch b3/api-stub, PR open.
+**Findings / numbers:** Contracts (CONTRACT_DB, CONTRACT_EMBEDDINGS, openapi) are consistent; no contract change needed.
+**Problems & fixes:** Gaps handled in the API only: image_url = "/images/" + image_path (IMAGES_DIR mounted at /images); empty candidate_ids returns an empty result without calling the engine; in_stock=false means no filter; text search is AND over words in name/brand/description.
+**Decisions:** Validation order is 413 (size), 415 (magic bytes, not file name), 422 (does not decode). Errors use the openapi Error shape. Catalog is English while the UI is French, so French keywords find nothing: limit to report in B8.
+**Next:** B3b when A3 exists; meanwhile B4 harness on the stub, then B7 test queries; kickoff + contracts-v1 tag (M0).
+
 ### 2026-11-29 — @Oussama — B2b / B5 — Full catalog built, toys dropped, wireframes done
 **Goal:** Build the full catalog, settle the toys gap, and produce the wireframes.
 **Done:** B5: docs/wireframes (HTML + PDF, home/results/product/admin, desktop+mobile, M10 error states, API annotations), PR open. B2b: scripts/b2b_toys_check.py, b2b_counts.py, b2b_build_full.py, pack_full.py, tests/test_full_catalog.py. Merged Bilal's A1 PR #6 (embeddings contract + stub engine). Release data-full-v1.
-**Findings / numbers:** Toy-like listings: amazon.in 50, amazon.com 15, others <=16 (mostly video-game accessories, slime, pet toys). 8,927 usable candidates on amazon.com; cap 800/category gives 6,888 products and 16,780 images (all 256 px). Zip size: <fill in> MB.
+**Findings / numbers:** Toy-like listings: amazon.in 50, amazon.com 15, others <=16 (mostly video-game accessories, slime, pet toys). 8,927 usable candidates on amazon.com; cap 800/category gives 6,888 products and 16,780 images (all 256 px). Zip size: 136.4 MB.
 **Problems & fixes:** My wireframe commits landed on local main instead of the branch (checkout failed on a dirty PROGRESS.md); fixed by moving the branch pointer and resetting local main to origin/main.
 **Decisions:** Toys category dropped (does not exist in ABO). No marketplace pooling. Cap 800/category to avoid shoes dominating (23%). Full catalog ~6.9k, below the 15-20k scope target; recorded in SCOPE v1.3.
 **Next:** Read A1 (docs/CONTRACT_EMBEDDINGS.md + stub) and start B3a on it; kickoff + contracts-v1 tag (M0); B4 harness.

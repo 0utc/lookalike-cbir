@@ -1,0 +1,1 @@
+"""FastAPI layer (thin): validation, routing, errors. Search logic stays in core/."""

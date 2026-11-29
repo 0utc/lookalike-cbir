@@ -37,7 +37,7 @@ Last updated: 2026-11-29
 | B1 | DB schema + OpenAPI contracts | core | ✅ | PR #2 (merged) | contracts merged; freeze at kickoff (M0) |
 | B2a | Tiny catalog (500 products) | core | ✅ | b2/tiny-catalog (merged) | release data-tiny-v1; 500 products, 12 categories |
 | B2b | Full catalog + DB + data docs | core | ✅ | b2/full-catalog | release data-full-v1; 6,888 products, toys dropped |
-| B3a | API core endpoints on stub | core | ⬜ | | |
+| B3a | API core endpoints on stub | core | ✅ | b3/api-stub (PR open) | endpoints on stub, pytest per error case |
 | B3b | API on real engine | core | ⬜ | | |
 | B3c | Filters + admin CRUD | opt | ⬜ | | |
 | B4 | Evaluation (Precision@K, 2-model comparison, threshold, failures) | core+opt | 🟨 | b4/eval-harness | harness done on stub; real engine, threshold, failures pending |

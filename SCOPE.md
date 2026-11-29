@@ -1,4 +1,4 @@
-# SCOPE — Lookalike: visual-first product search
+ # SCOPE — Lookalike: visual-first product search
 
 > Status: **FROZEN — 2026-11-19** (approved by both team members, see §13).
 > From now on, scope changes only through a dated entry in the "Change log" at the bottom, agreed by both.
@@ -6,7 +6,7 @@
 
 - Course: Python pour les sciences de données — mini-project "CBIR e-commerce" (2026/2027)
 - Team: Aissati Oussama, Afallah Bilal
-- Scope version: 1.2 — 2026-11-25
+- Scope version: 1.3 — 2026-11-29
 
 ---
 
@@ -90,7 +90,7 @@ Ours differs in:
 ## 5. Data
 
 - **Source:** Amazon Berkeley Objects (ABO) — product listings metadata + catalog images.
-- **Subset:** ~15–20k products, chosen to cover ≥ 10–12 categories with a balanced count per category
+- **Subset:** ~6.9k products (ABO limit, see docs/DATA.md), chosen to cover ≥ 10–12 categories with a balanced count per category
   and to keep products that have **≥ 2 images** (needed for same-product evaluation).
 - **Prices:** not provided by ABO → **simulated** with a seeded, per-category distribution.
   This must be stated plainly in the app footer/README and in the report.
@@ -218,3 +218,4 @@ has the benchmark table and screenshots; a tagged release exists.
 | 2026-11-19 | v1.0: scope frozen after approval by both members | Aissati Oussama, Afallah Bilal |
 | 2026-11-19 | v1.1: open questions answered (deadline TBD, FastAPI final, hardware not recorded); no change of scope | Aissati Oussama (Afallah Bilal to acknowledge) |
 | 2026-11-25 | v1.2: licence corrected to CC BY 4.0 (ABO); marketplace fixed to amazon.com, so source_id = item_id. Wording and data-source fix, not a scope change. | Aissati Oussama (Bilal's approval of this PR = acknowledgement, also for v1.1 and TASKS v0.4) |
+| 2026-11-29 | v1.3: full catalog is ~6.9k products (cap 800/category), not 15-20k: ABO has no more usable amazon.com products in our categories. Toys category dropped (does not exist in ABO). Data-source fix, not a feature change. | Aissati Oussama (PR approval = acknowledgement) |

@@ -29,30 +29,29 @@ Legend: ⬜ todo · 🟨 in progress · ✅ done · ⛔ blocked
 
 ## PACKAGE B — Aissati Oussama — Data, API & Evaluation
 *Only Oussama (and his Claude) edits this section.*
-Last updated: 2026-11-25
+Last updated: 2026-11-29
 
 | Task | Description | Tag | Status | Branch / PR | Notes |
 |------|-------------|-----|--------|-------------|-------|
 | B0 | Environment + GitHub repo setup | core | ✅ | PR #1 (merged) | |
 | B1 | DB schema + OpenAPI contracts | core | ✅ | PR #2 (merged) | contracts merged; freeze at kickoff (M0) |
 | B2a | Tiny catalog (500 products) | core | ✅ | b2/tiny-catalog (merged) | release data-tiny-v1; 500 products, 12 categories |
-| B2b | Full catalog + DB + data docs | core | ⬜ | | |
+| B2b | Full catalog + DB + data docs | core | ✅ | b2/full-catalog | release data-full-v1; 6,888 products, toys dropped |
 | B3a | API core endpoints on stub | core | ⬜ | | |
 | B3b | API on real engine | core | ⬜ | | |
 | B3c | Filters + admin CRUD | opt | ⬜ | | |
 | B4 | Evaluation (Precision@K, 2-model comparison, threshold, failures) | core+opt | ⬜ | | |
-| B5 | Wireframes | core | ⬜ | | due weeks 1–2 |
+| B5 | Wireframes | core | ✅ | PR #5 (merged) |  |
 | B6 | Test plan + execution | core | ⬜ | | |
 | B7 | Test-query set (~15 images) + judgements | core | ⬜ | | |
 | B8 | Report sections (B) | core | ⬜ | | |
 
 **Next 3 actions (B):**
-1. B5 wireframes (home, results, product page; desktop + mobile): A5 depends on them
-2. B3a API on the stub, once Bilal's A1 (stub engine) is on main
-3. Kickoff with Bilal, tag contracts-v1 (M0); then B2b full catalog (decide the toys gap first)
+1. B3a: API on the stub (A1 is on main since PR #6)
+2. Kickoff, freeze contracts, tag contracts-v1 (M0)
+3. B4 evaluation harness on the stub, then B7 test queries
 
 **Blocked / waiting on A:** none
-A1 (stub engine + embedding contract) not on main yet; B3a needs it.
 ---
 
 ## PACKAGE A — Afallah Bilal — Retrieval & Interface

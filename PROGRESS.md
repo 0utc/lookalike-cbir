@@ -37,7 +37,7 @@ Last updated: 2026-11-29
 | B1 | DB schema + OpenAPI contracts | core | ✅ | PR #2 (merged) | contracts merged; freeze at kickoff (M0) |
 | B2a | Tiny catalog (500 products) | core | ✅ | b2/tiny-catalog (merged) | release data-tiny-v1; 500 products, 12 categories |
 | B2b | Full catalog + DB + data docs | core | ✅ | b2/full-catalog | release data-full-v1; 6,888 products, toys dropped |
-| B3a | API core endpoints on stub | core | ⬜ | | |
+| B3a | API core endpoints on stub | core | ✅ | b3/api-stub (PR open) | endpoints on stub, pytest per error case |
 | B3b | API on real engine | core | ⬜ | | |
 | B3c | Filters + admin CRUD | opt | ⬜ | | |
 | B4 | Evaluation (Precision@K, 2-model comparison, threshold, failures) | core+opt | ⬜ | | |
@@ -47,11 +47,11 @@ Last updated: 2026-11-29
 | B8 | Report sections (B) | core | ⬜ | | |
 
 **Next 3 actions (B):**
-1. B3a: API on the stub (A1 is on main since PR #6)
+1. B4 evaluation harness on the stub, then B7 test queries
 2. Kickoff, freeze contracts, tag contracts-v1 (M0)
-3. B4 evaluation harness on the stub, then B7 test queries
+3. B3c filters are already in B3a; admin CRUD next (needs A3 update-vector function)
 
-**Blocked / waiting on A:** none
+**Blocked / waiting on A:** B3b needs the real engine (A2/A3)
 ---
 
 ## PACKAGE A — Afallah Bilal — Retrieval & Interface

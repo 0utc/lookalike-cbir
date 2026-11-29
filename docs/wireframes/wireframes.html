@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lookalike - Wireframes (B5)</title>
+<style>
+:root{--bg:#eceae6;--paper:#fff;--ink:#222;--mute:#8a8a8a;--line:#555;--fill:#e4e4e4;--err:#c0392b;--note:#0b7a75}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1d1d}}
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:var(--bg);font:14px/1.4 "Segoe UI",system-ui,sans-serif;color:var(--ink)}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:17px;margin:36px 0 10px}
+.lead{color:var(--mute);margin:0 0 8px}
+.row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.frame{background:var(--paper);border:2px solid var(--line);position:relative;padding:0}
+.d{width:900px}.m{width:340px}
+.cap{font-weight:600;margin:0 0 6px}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:2px solid var(--line);font-weight:700}
+.body{padding:18px}
+.box{border:2px solid var(--line);padding:8px 10px;background:var(--paper)}
+.in{color:var(--mute)}
+.drop{border:2px dashed var(--line);padding:16px;text-align:center;margin:10px 0}
+.btn{display:inline-block;border:2px solid var(--line);padding:6px 12px;margin:4px;background:var(--paper);font-weight:600}
+.dis{background:var(--fill);color:var(--mute);border-color:var(--mute)}
+.opt{border:2px dashed var(--note)!important}
+.err{border:2px solid var(--err);color:var(--err);padding:8px 10px;background:#fdf0ee}
+.note{color:var(--note);font-size:12px;font-style:italic;margin:4px 0}
+.grid{display:grid;gap:12px}
+.c4{grid-template-columns:repeat(4,1fr)}.c2{grid-template-columns:repeat(2,1fr)}
+.card{border:2px solid var(--line)}
+.img{height:110px;background:var(--fill);display:flex;align-items:center;justify-content:center;color:var(--mute);border-bottom:2px solid var(--line);position:relative;overflow:hidden}
+.img:before,.img:after{content:"";position:absolute;left:0;top:50%;width:100%;border-top:1px solid var(--mute);transform:rotate(25deg)}
+.img:after{transform:rotate(-25deg)}
+.card .t{padding:6px 8px;font-size:13px}
+.card .t b{display:block}
+.sim{height:8px;border:1px solid var(--line);margin-top:4px}.sim i{display:block;height:100%;background:var(--line)}
+.side{width:200px;flex:none}
+.flex{display:flex;gap:16px}.grow{flex:1}
+.foot{border-top:2px solid var(--line);padding:10px 18px;color:var(--mute);font-size:12px}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid var(--line);border-top-color:transparent;border-radius:50%;vertical-align:middle;margin-right:6px}
+.tag{font-size:11px;border:1px solid var(--note);color:var(--note);padding:0 4px;margin-left:4px}
+.big{height:220px}
+.fl{display:flex;flex-direction:column;gap:12px}
+.fl label{display:block;font-size:13px;margin-bottom:3px}
+.fl .box{display:block}
+.two{display:flex;gap:6px}.two .box{flex:1}
+@media print{body{background:#fff;padding:8px}.frame{break-inside:avoid}h2{break-before:page}}
+</style>
+</head>
+<body>
+<h1>Lookalike - Wireframes (B5)</h1>
+<p class="lead">Low-fidelity, grayscale. Dashed teal outline = optional extension [opt]. Teal italic text = API endpoint (contract: docs/openapi.yaml). Red = error state. UI language: French.</p>
+
+<h2>1. Accueil (desktop et mobile)</h2>
+<div class="row">
+ <div><p class="cap">Desktop</p>
+ <div class="frame d">
+  <div class="bar"><span>Lookalike</span><span>FR</span></div>
+  <div class="body">
+   <div style="max-width:560px;margin:0 auto">
+    <div class="box in">Décrivez le produit (facultatif)</div>
+    <div class="drop">Glissez une image ici<br><span class="btn">Choisir un fichier</span><span class="btn">Prendre une photo</span><br><small class="in">JPEG, PNG ou WebP, 5 Mo max</small></div>
+    <div style="text-align:center"><span class="btn dis">Rechercher</span></div>
+    <p class="note" style="text-align:center">Activé seulement si une image valide ou un texte non vide est fourni. → POST /api/v1/search/image (q facultatif) ; texte seul → GET /api/v1/search/text</p>
+   </div>
+   <p class="cap" style="margin-top:22px">Suggestions pour vous</p>
+   <p class="note">GET /api/v1/products/suggestions (aléatoire à chaque visite, plusieurs catégories)</p>
+   <div class="grid c4" id="g-home-d"></div>
+  </div>
+  <div class="foot">Prix et stock simulés. Données : Amazon Berkeley Objects (Amazon.com), CC BY 4.0.</div>
+ </div></div>
+
+ <div><p class="cap">Mobile</p>
+ <div class="frame m">
+  <div class="bar"><span>Lookalike</span><span>FR</span></div>
+  <div class="body">
+   <div class="box in">Décrivez le produit (facultatif)</div>
+   <div class="drop">Glissez ou choisissez une image<br><span class="btn">Prendre une photo</span><span class="btn">Galerie</span></div>
+   <div style="text-align:center"><span class="btn dis">Rechercher</span></div>
+   <p class="cap" style="margin-top:16px">Suggestions pour vous</p>
+   <div class="grid c2" id="g-home-m"></div>
+  </div>
+  <div class="foot">Prix et stock simulés. Données : ABO, CC BY 4.0.</div>
+ </div></div>
+</div>
+
+<h2>2. Accueil : états (M10)</h2>
+<div class="row">
+ <div><p class="cap">Image choisie</p><div class="frame" style="width:420px"><div class="body">
+  <div class="box in">chaise en bois</div>
+  <div class="drop" style="border-style:solid"><div class="img" style="height:90px;width:120px;margin:0 auto 8px;border:2px solid var(--line)">aperçu</div>
+   <span class="btn">Remplacer</span><span class="btn">Annuler</span></div>
+  <div style="text-align:center"><span class="btn">Rechercher</span></div>
+  <p class="note">Bouton actif.</p></div></div></div>
+
+ <div><p class="cap">Recherche en cours</p><div class="frame" style="width:420px"><div class="body">
+  <div class="drop" style="border-style:solid"><div class="img" style="height:90px;width:120px;margin:0 auto 8px;border:2px solid var(--line)">aperçu</div></div>
+  <div style="text-align:center"><span class="btn dis"><span class="spin"></span>Recherche en cours…</span></div>
+  <p class="note">Bouton et champs désactivés pendant le chargement.</p></div></div></div>
+
+ <div><p class="cap">Erreurs (bandeau sous le sélecteur)</p><div class="frame" style="width:520px"><div class="body">
+  <div class="err" style="margin-bottom:8px"><b>Format non pris en charge.</b> Choisissez une image JPEG, PNG ou WebP. <small>(415 invalid_file_type)</small></div>
+  <div class="err" style="margin-bottom:8px"><b>Image trop lourde.</b> La taille maximale est de 5 Mo. <small>(413 file_too_large)</small></div>
+  <div class="err" style="margin-bottom:8px"><b>Fichier illisible.</b> Ce fichier n'est pas une image valide. <small>(422 invalid_image)</small></div>
+  <div class="err" style="margin-bottom:8px"><b>Connexion impossible.</b> Vérifiez votre réseau. <span class="btn">Réessayer</span> <small>(erreur réseau)</small></div>
+  <div class="err"><b>Catalogue vide.</b> Aucun produit disponible pour le moment. <small>(503 catalog_empty)</small></div>
+  <p class="note">Les messages viennent du champ error.message de l'API.</p></div></div></div>
+</div>
+
+<h2>3. Résultats (desktop et mobile)</h2>
+<div class="row">
+ <div><p class="cap">Desktop</p>
+ <div class="frame d">
+  <div class="bar"><span>Lookalike</span><span class="btn" style="margin:0">Nouvelle recherche</span></div>
+  <div class="body">
+   <div class="flex" style="align-items:center;margin-bottom:14px">
+    <div class="img" style="width:90px;height:90px;border:2px solid var(--line)">requête</div>
+    <div><b>20 résultats</b><br><span class="in">« chaise en bois » + image</span>
+    <p class="note" style="margin:2px 0">POST /api/v1/search/image → results[], no_relevant_result</p></div>
+   </div>
+   <div class="flex">
+    <div class="side box opt fl"><b>Filtres<span class="tag">opt</span></b>
+     <div><label>Catégorie</label><div class="box in">Toutes ▾</div></div>
+     <div><label>Prix</label><div class="two"><div class="box in">min</div><div class="box in">max</div></div></div>
+     <div><label>Marque</label><div class="box in">Toutes ▾</div></div>
+     <div>☐ En stock</div>
+     <div><label>Modèle</label><div class="box in">MobileNetV2 ▾</div></div>
+     <p class="note">category, min_price, max_price, brand, in_stock, model</p></div>
+    <div class="grow"><p class="note">Triés du plus au moins similaire</p><div class="grid c4" id="g-res-d" style="grid-template-columns:repeat(3,1fr)"></div></div>
+   </div>
+   <p class="note" style="margin-top:12px">Barre de similarité [opt] : score cosinus de 0 à 1, plus la barre est pleine, plus le produit est proche. Info-bulle : « Score élevé = très ressemblant ; en dessous du seuil, aucun résultat affiché ».</p>
+  </div>
+  <div class="foot">Prix et stock simulés. Données : ABO, CC BY 4.0.</div>
+ </div></div>
+
+ <div><p class="cap">Mobile</p>
+ <div class="frame m">
+  <div class="bar"><span>Lookalike</span><span class="btn" style="margin:0">Nouvelle</span></div>
+  <div class="body">
+   <div class="flex" style="align-items:center;margin-bottom:10px"><div class="img" style="width:64px;height:64px;border:2px solid var(--line)">requête</div><b>20 résultats</b></div>
+   <span class="btn opt">Filtres ▾</span><span class="tag">opt, tiroir</span>
+   <div class="grid c2" id="g-res-m" style="margin-top:8px"></div>
+  </div>
+  <div class="foot">Prix et stock simulés.</div>
+ </div></div>
+</div>
+
+<h2>4. Résultats : aucun résultat pertinent</h2>
+<div class="row"><div class="frame" style="width:560px"><div class="body" style="text-align:center">
+ <div class="img" style="width:100px;height:100px;margin:0 auto 10px;border:2px solid var(--line)">requête</div>
+ <b>Aucun produit ne ressemble assez à votre image.</b>
+ <p class="in">Essayez une photo plus nette, sur fond uni, ou ajoutez un mot-clé.</p>
+ <span class="btn">Nouvelle recherche</span><span class="btn">Voir les suggestions</span>
+ <p class="note">Affiché quand no_relevant_result = true (meilleur score sous le seuil calibré en B4).</p>
+</div></div></div>
+
+<h2>5. Fiche produit (desktop et mobile)</h2>
+<div class="row">
+ <div><p class="cap">Desktop</p>
+ <div class="frame d">
+  <div class="bar"><span>Lookalike</span><span>← Retour</span></div>
+  <div class="body">
+   <p class="note">GET /api/v1/products/{id}</p>
+   <div class="flex">
+    <div class="img big" style="width:380px;border:2px solid var(--line)">image du produit</div>
+    <div class="grow"><h3 style="margin:0">Nom du produit</h3>
+     <p class="in" style="margin:2px 0">Marque · Catégorie</p>
+     <p style="font-size:22px;font-weight:700;margin:8px 0">49,99 €</p>
+     <span class="btn">En stock</span><span class="btn dis">Rupture de stock</span> <small class="in">(un seul affiché)</small>
+     <p style="margin-top:12px">Description du produit (texte ABO, 1000 caractères max)…</p>
+     <span class="btn">Trouver des produits similaires</span></div>
+   </div>
+   <p class="cap" style="margin-top:20px">Produits similaires</p>
+   <div class="grid c4" id="g-prod-d"></div>
+  </div>
+  <div class="foot">Prix et stock simulés. Données : ABO, CC BY 4.0.</div>
+ </div></div>
+
+ <div><p class="cap">Mobile</p>
+ <div class="frame m">
+  <div class="bar"><span>Lookalike</span><span>←</span></div>
+  <div class="body">
+   <div class="img big" style="border:2px solid var(--line)">image du produit</div>
+   <h3 style="margin:8px 0 0">Nom du produit</h3>
+   <p class="in" style="margin:2px 0">Marque · Catégorie</p>
+   <p style="font-size:20px;font-weight:700;margin:6px 0">49,99 €</p>
+   <span class="btn">En stock</span>
+   <p>Description du produit…</p>
+   <p class="cap">Produits similaires</p>
+   <div class="grid c2" id="g-prod-m"></div>
+  </div>
+ </div></div>
+</div>
+
+<h2>6. Administration [opt]</h2>
+<div class="row"><div class="frame d opt">
+ <div class="bar"><span>Admin</span><span class="in">Jeton X-Admin-Token</span></div>
+ <div class="body flex">
+  <div class="grow"><p class="cap">Produits <span class="btn" style="margin:0 0 0 8px">+ Ajouter</span></p>
+   <div class="box">#12 · Chaise en bois · 49,99 € · 12 en stock <span style="float:right"><span class="btn" style="margin:0">Modifier</span> <span class="btn" style="margin:0">Supprimer</span></span></div>
+   <div class="box" style="margin-top:6px">#13 · Tapis rond · 89,99 € · 0 en stock <span style="float:right"><span class="btn" style="margin:0">Modifier</span> <span class="btn" style="margin:0">Supprimer</span></span></div>
+   <p class="note">GET /api/v1/products</p></div>
+  <div style="width:340px"><p class="cap">Ajouter / modifier</p>
+   <div class="box in">Nom</div><div class="box in" style="margin-top:6px">Catégorie ▾</div>
+   <div class="box in" style="margin-top:6px">Marque</div><div class="box in" style="margin-top:6px">Prix · Stock</div>
+   <div class="box in" style="margin-top:6px">Description</div>
+   <div class="drop" style="padding:8px">Image (le vecteur est recalculé si elle change)</div>
+   <span class="btn">Enregistrer</span><span class="btn">Annuler</span>
+   <p class="note">POST /api/v1/admin/products · PUT /admin/products/{id}</p>
+   <div class="err" style="margin-top:8px">Supprimer ce produit ? <span class="btn" style="margin:0">Confirmer</span><br><small>DELETE /admin/products/{id}</small></div></div>
+ </div>
+</div></div>
+
+<script>
+const cats=[["Chaise","39,99 €"],["Chaussures","64,99 €"],["Lampe","24,99 €"],["Canapé","799,99 €"],["Bijoux","129,99 €"],["Tapis","89,99 €"],["Coussin","19,99 €"],["Beauté","14,99 €"]];
+function fill(id,n,sim){const el=document.getElementById(id);let h="";
+ for(let i=0;i<n;i++){const [c,p]=cats[i%cats.length];
+  h+=`<div class="card"><div class="img"></div><div class="t"><b>Nom du produit</b>${c} · ${p}${sim?`<div class="sim opt"><i style="width:${Math.max(25,95-i*9)}%"></i></div>`:""}</div></div>`;}
+ el.innerHTML=h;}
+fill("g-home-d",8);fill("g-home-m",4);fill("g-res-d",6,true);fill("g-res-m",4,true);fill("g-prod-d",4);fill("g-prod-m",2);
+</script>
+</body>
+</html>

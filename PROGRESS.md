@@ -51,7 +51,7 @@ Last updated: 2026-11-25
 2. B3a API on the stub, once Bilal's A1 (stub engine) is on main
 3. Kickoff with Bilal, tag contracts-v1 (M0); then B2b full catalog (decide the toys gap first)
 
-**Blocked / waiting on A:** none
+**Blocked / waiting on A:** 
 A1 (stub engine + embedding contract) not on main yet; B3a needs it.
 ---
 

@@ -40,18 +40,18 @@ Last updated: 2026-11-29
 | B3a | API core endpoints on stub | core | ✅ | b3/api-stub (PR open) | endpoints on stub, pytest per error case |
 | B3b | API on real engine | core | ⬜ | | |
 | B3c | Filters + admin CRUD | opt | ⬜ | | |
-| B4 | Evaluation (Precision@K, 2-model comparison, threshold, failures) | core+opt | ⬜ | | |
+| B4 | Evaluation (Precision@K, 2-model comparison, threshold, failures) | core+opt | 🟨 | b4/eval-harness | harness done on stub; real engine, threshold, failures pending |
 | B5 | Wireframes | core | ✅ | PR #5 (merged) |  |
 | B6 | Test plan + execution | core | ⬜ | | |
 | B7 | Test-query set (~15 images) + judgements | core | 🟨 | b7/test-queries | 15 queries prepared (web, not in Git); judgements wait for A3 |
 | B8 | Report sections (B) | core | ⬜ | | |
 
 **Next 3 actions (B):**
-1. B6 test plan (docs/TEST_PLAN.md), actual/pass-fail columns filled later
+1. B7 test-query set (~15 images) + judgements
 2. Kickoff, freeze contracts, tag contracts-v1 (M0)
-3. B3c admin CRUD on the stub
+3. B3c admin CRUD and B3b real engine, once A3 exists
 
-**Blocked / waiting on A:** B3b, B4 real results, B7 judgements and B3c vector update need A2/A3 (real engine)
+**Blocked / waiting on A:** B3b, B4 real results and B3c admin need A2/A3 (real engine)
 ---
 
 ## PACKAGE A — Afallah Bilal — Retrieval & Interface

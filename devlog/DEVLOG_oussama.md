@@ -22,6 +22,13 @@
 **Problems & fixes:** None.
 **Decisions:** Task 1 query = main image, relevant = same category, query product excluded. Task 2 query = a random extra view from product_images, relevant = that product. Missing result slots count as misses in P@K. Stub threshold set to 0 so the raw ranking is evaluated. Stub results are not committed.
 **Next:** Plug in the real engine in make_engine() once A3 exists. Add threshold calibration, text+image comparison and the failure analysis. Then B7 test queries.
+### 2026-11-29 — @Oussama — B7 — Test-query set (my half), photos prepared
+**Goal:** Prepare my half of the test-query set (~15 images) with a manifest, ready for relevance judgements once the real engine exists.
+**Done:** scripts/b7_prepare_queries.py (resize to 512 px max, EXIF stripped, manifest), scripts/pack_queries.py, tests/test_b7_names.py, REFERENCES.md section, .gitignore rule. 15 queries in docs/test_queries/B/ (0.50 MB): beauty 1, chair 3, electronics 1, jewelry 2, lamp 2, pillow 2, rug 1, shoes 3. Branch b7/test-queries.
+**Findings / numbers:** All 15 are web images (0 phone photos). Manifest columns: id, file, category, source, original_name, width, height.
+**Problems & fixes:** Three file names were not catalog slugs (case, perfume, ring); renamed to electronics, beauty, jewelry. The script rejects any name that is not a valid slug.
+**Decisions:** Sources and licences of the web images were not recorded, so the images are NOT committed (public repo): .gitignore excludes docs/test_queries/**/*.jpg, only manifest.csv is tracked, images shared as data/lookalike-test-queries-B.zip. Limit for the report: clean web product photos are easier than real phone photos; hard cases (look-alike categories) are missing from this half.
+**Next:** Relevance judgements (eval/judge_queries.py) once A3 exists. Optionally add 3 to 5 phone photos later. Then B6 test plan.
 
 ### 2026-11-29 — @Oussama — B3a — API core endpoints on the stub
 **Goal:** FastAPI app implementing docs/openapi.yaml on top of the stub engine, with server-side image validation and one test per error case.

@@ -43,7 +43,7 @@ Last updated: 2026-11-29
 | B4 | Evaluation (Precision@K, 2-model comparison, threshold, failures) | core+opt | 🟨 | b4/eval-harness | harness done on stub; real engine, threshold, failures pending |
 | B5 | Wireframes | core | ✅ | PR #5 (merged) |  |
 | B6 | Test plan + execution | core | ⬜ | | |
-| B7 | Test-query set (~15 images) + judgements | core | ⬜ | | |
+| B7 | Test-query set (~15 images) + judgements | core | 🟨 | b7/test-queries | 15 queries prepared (web, not in Git); judgements wait for A3 |
 | B8 | Report sections (B) | core | ⬜ | | |
 
 **Next 3 actions (B):**

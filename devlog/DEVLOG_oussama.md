@@ -15,6 +15,13 @@
 ```
 
 ---
+### 2026-11-29 — @Oussama — B4a — Evaluation harness on the stub
+**Goal:** Engine-independent evaluation harness (Precision@K, same-product Recall@K, MRR), validated on the stub before the real vectors exist.
+**Done:** eval/metrics.py (precision_at_k, hit_at_k, reciprocal_rank), eval/run_eval.py (category task + same-product task, JSON output in eval/results/, markdown table), tests/test_eval_metrics.py. Branch b4/eval-harness.
+**Findings / numbers:** Stub, full catalog, 200 queries, seed 42: P@1/5/10 = 0.100/0.099/0.103; R@1/5/10 = 0.000/0.005/0.005; MRR@10 = 0.001. This is chance level, so there is no leak (the query product is excluded from the candidates). Both models are identical because the stub ignores `model`.
+**Problems & fixes:** None.
+**Decisions:** Task 1 query = main image, relevant = same category, query product excluded. Task 2 query = a random extra view from product_images, relevant = that product. Missing result slots count as misses in P@K. Stub threshold set to 0 so the raw ranking is evaluated. Stub results are not committed.
+**Next:** Plug in the real engine in make_engine() once A3 exists. Add threshold calibration, text+image comparison and the failure analysis. Then B7 test queries.
 ### 2026-11-29 — @Oussama — B7 — Test-query set (my half), photos prepared
 **Goal:** Prepare my half of the test-query set (~15 images) with a manifest, ready for relevance judgements once the real engine exists.
 **Done:** scripts/b7_prepare_queries.py (resize to 512 px max, EXIF stripped, manifest), scripts/pack_queries.py, tests/test_b7_names.py, REFERENCES.md section, .gitignore rule. 15 queries in docs/test_queries/B/ (0.50 MB): beauty 1, chair 3, electronics 1, jewelry 2, lamp 2, pillow 2, rug 1, shoes 3. Branch b7/test-queries.

@@ -40,28 +40,28 @@ Last updated: 2026-11-29
 | B3a | API core endpoints on stub | core | ✅ | b3/api-stub (PR open) | endpoints on stub, pytest per error case |
 | B3b | API on real engine | core | ⬜ | | |
 | B3c | Filters + admin CRUD | opt | ⬜ | | |
-| B4 | Evaluation (Precision@K, 2-model comparison, threshold, failures) | core+opt | ⬜ | | |
+| B4 | Evaluation (Precision@K, 2-model comparison, threshold, failures) | core+opt | 🟨 | b4/eval-harness | harness done on stub; real engine, threshold, failures pending |
 | B5 | Wireframes | core | ✅ | PR #5 (merged) |  |
 | B6 | Test plan + execution | core | ⬜ | | |
 | B7 | Test-query set (~15 images) + judgements | core | 🟨 | b7/test-queries | 15 queries prepared (web, not in Git); judgements wait for A3 |
 | B8 | Report sections (B) | core | ⬜ | | |
 
 **Next 3 actions (B):**
-1. B6 test plan (docs/TEST_PLAN.md), actual/pass-fail columns filled later
+1. B7 test-query set (~15 images) + judgements
 2. Kickoff, freeze contracts, tag contracts-v1 (M0)
-3. B3c admin CRUD on the stub
+3. B3c admin CRUD and B3b real engine, once A3 exists
 
-**Blocked / waiting on A:** B3b, B4 real results, B7 judgements and B3c vector update need A2/A3 (real engine)
+**Blocked / waiting on A:** B3b, B4 real results and B3c admin need A2/A3 (real engine)
 ---
 
 ## PACKAGE A — Afallah Bilal — Retrieval & Interface
 *Only Bilal (and his Claude) edits this section.*
-Last updated: 2026-11-26
+Last updated: 2026-12-21
 
 | Task | Description | Tag | Status | Branch / PR | Notes |
 |------|-------------|-----|--------|-------------|-------|
 | A1 | Retrieval contract + stub engine | a1/retrieval-contract | ✅ | | |
-| A2 | Feature extraction (MobileNetV2; DINOv2-S optional) | core+opt | ⬜ | | |
+| A2 | Feature extraction (MobileNetV2; DINOv2-S optional) | core+opt | 🟨 | a2/feature-extraction | code + tests + notebook done; waiting for the Colab run (vectors). Passes to ✅ when `data/embeddings/` is produced and tests pass |
 | A3 | Retrieval core (+ similarity score, vector update) | core+opt | ⬜ | | |
 | A4 | CPU serving check | core | ⬜ | | |
 | A5 | Front-end (+ filters, similarity indicator, admin UI) | core+opt | ⬜ | | |
@@ -71,15 +71,16 @@ Last updated: 2026-11-26
 | A9 | Report sections (A) | core | ⬜ | | |
 
 **Next 3 actions (A):**
-1.
-2.
-3.
+1. A2: run `notebooks/a2_extract_embeddings.ipynb` on Colab, publish `embeddings-v1.zip` as a GitHub Release asset (then A2 = ✅)
+2. A3: real engine in `core/` (same interface as the stub), then B can plug it into the API
+3. A4: RAM/latency check of the ONNX models on a 4 GB machine
 
 **Blocked / waiting on B:** none
 
 ---
 
 ## Decisions log (short; details in DEVLOG.md)
+- 2026-12-21 — A2: serving uses ONNX Runtime (no PyTorch in the backend); one preprocessing function for catalog and queries (`core/preprocessing.py`); details in `docs/PREPROCESSING.md`.
 - 2026-11-19 — Scope v1.0 frozen; tasks agreed (A = Bilal, B = Oussama).
 - 2026-11-21 — Repo public; assignment PDF not committed; main protected (PR + 1 approval).
 

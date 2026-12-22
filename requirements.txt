@@ -13,3 +13,5 @@ httpx
 pytest
 ruff
 python-dotenv
+faiss-cpu
+psutil

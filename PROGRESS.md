@@ -40,32 +40,19 @@ Last updated: 2026-11-24
 | B3a | API core endpoints on stub | core | ⬜ | | |
 | B3b | API on real engine | core | ⬜ | | |
 | B3c | Filters + admin CRUD | opt | ⬜ | | |
-<<<<<<< HEAD
 | B4 | Evaluation (Precision@K, 2-model comparison, threshold, failures) | core+opt | ⬜ | | |
 | B5 | Wireframes | core | ⬜ | | due weeks 1–2 |
-=======
-| B4 | Evaluation (Precision@K, 2-model comparison, threshold, failures) | core+opt | 🟨 | b4/eval-harness | harness done on stub; real engine, threshold, failures pending |
-| B5 | Wireframes | core | ✅ | PR #5 (merged) |  |
->>>>>>> origin/main
 | B6 | Test plan + execution | core | ⬜ | | |
 | B7 | Test-query set (~15 images) + judgements | core | ⬜ | | |
 | B8 | Report sections (B) | core | ⬜ | | |
 
 **Next 3 actions (B):**
-<<<<<<< HEAD
 1. Kickoff with Bilal; merge both contract PRs; tag contracts-v1 (M0)
 2. B2a: category/image-count script, then 500-product tiny catalog (branch b2/tiny-catalog)
 3. Tiny shared PR: TASKS.md AGREED + owners + change-log acknowledgements
 
 **Blocked / waiting on A:** none
 
-=======
-1. B7 test-query set (~15 images) + judgements
-2. Kickoff, freeze contracts, tag contracts-v1 (M0)
-3. B3c admin CRUD and B3b real engine, once A3 exists
-
-**Blocked / waiting on A:** B3b, B4 real results and B3c admin need A2/A3 (real engine)
->>>>>>> origin/main
 ---
 
 ## PACKAGE A — Afallah Bilal — Retrieval & Interface
@@ -76,20 +63,21 @@ Last updated: 2026-11-26
 |------|-------------|-----|--------|-------------|-------|
 | A1 | Retrieval contract + stub engine | a1/retrieval-contract | ✅ | | |
 | A2 | Feature extraction (MobileNetV2; DINOv2-S optional) | core+opt | ✅ | a2/feature-extraction | vectors for 6,888 products (mobilenet_v2 1280-d, dinov2_small 384-d) + ONNX files; Release `embeddings-v1` |
-| A3 | Retrieval core (+ similarity score, vector update) | core+opt | ⬜ | | |
-| A4 | CPU serving check | core | ⬜ | | |
-| A5 | Front-end (+ filters, similarity indicator, admin UI) | core+opt | ⬜ | | |
-| A6 | Install & usage guide | core | ⬜ | | |
+| A3 | Retrieval core (+ similarity score, vector update) | core+opt | ✅ | a2/feature-extraction | engine + 8 tests; neighbours check on 60 extra-view queries: top-1 same category 52% (mobilenet_v2) / 57% (dinov2_small), same product in top 10: 42% / 47% (random baseline ≈ 8%); precise numbers come from B4 |
+| A4 | CPU serving check | core | ✅ | a2/feature-extraction | ONNX Runtime FP32 kept, no int8 needed. mobilenet_v2: p50 21 ms / p95 28 ms; dinov2_small: p50 215 ms / p95 433 ms; peak RAM 1500 MB. Numbers in docs/SERVING_CHECK.md |
+| A5 | Front-end (+ filters, similarity indicator, admin UI) | core+opt | ✅ | a5/frontend | React+Vite+Tailwind, theme Linen/Navy/Amber, French UI; 13 tests; admin screen follows openapi but needs B3c routes |
+| A6 | Install & usage guide | core | ✅ | a6/install-guide | README rewritten + scripts/fetch_data.py; followed step by step on a fresh copy (Linux): 61 tests, API health, 13 front-end tests, build OK. To re-check on Windows during review |
 | A7 | Test-query set (~15 images) | core | ⬜ | | |
 | A8 | Short demo | core | ⬜ | | |
 | A9 | Report sections (A) | core | ⬜ | | |
 
-**Next 3 actions (A):**
-1. A3 retrieval core
-2. A4 CPU serving check
-3. A5 front-end
 
-**Blocked / waiting on B:** none
+"Next 3 actions (A)"
+1. A7: ~15 test-query photos (docs/TEST_QUERIES.md); A8: short demo
+2. A9: report sections (A) incl. "CBIR explained"
+3. Waiting on B: B3b (real engine in api/main.py, snippet in preview_api.py), B3c (admin routes), B4 (thresholds.json)
+
+**Blocked / waiting on B:** B3b (API on the real engine: snippet in the A3 notes), B4 (threshold calibration in thresholds.json)
 
 ---
 

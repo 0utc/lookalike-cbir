@@ -80,14 +80,14 @@ Last updated: 2026-11-26
 | A4 | CPU serving check | core | ⬜ | | |
 | A5 | Front-end (+ filters, similarity indicator, admin UI) | core+opt | ⬜ | | |
 | A6 | Install & usage guide | core | ⬜ | | |
-| A7 | Test-query set (~15 images) | core | ⬜ | | |
+| A7 | Test-query set (~15 images) | core | ✅ | a7/test-queries | 18 phone photos qA01-qA15 in docs/test_queries/A/ (EXIF/GPS removed), provenance in docs/TEST_QUERIES.md; covers sofa, table, wall_art, bed missing from B's half |
 | A8 | Short demo | core | ⬜ | | |
 | A9 | Report sections (A) | core | ⬜ | | |
 
 **Next 3 actions (A):**
-1. A3 retrieval core
-2. A4 CPU serving check
-3. A5 front-end
+1. A8: short demo (narrated screen recording of the main scenarios)
+2. A9: report sections (A), incl. "CBIR explained", and the A7 domain-gap results
+3. Waiting on B: B3b (real engine in api/main.py), B3c (admin routes), B4/B7 judgements + thresholds.json
 
 **Blocked / waiting on B:** none
 

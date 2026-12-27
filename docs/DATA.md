@@ -6,7 +6,7 @@ Status: B2a (tiny) and B2b (full) done.
 - Dataset: Amazon Berkeley Objects (ABO), listings metadata + small catalog images (<= 256 px).
 - Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Attribution to Amazon.com / ABO is required
   (see `ATTRIBUTION.txt` inside the release zip). Our use is academic/portfolio only.
-- Changes we made: category mapping, subset selection, simulated prices and stock, HTML stripped from descriptions.
+- Changes we made: category mapping, subset selection, simulated prices and stock, HTML stripped from descriptions, HTML entities decoded in names and brands.
 - Raw files are never committed. Download them into `data/raw/` from the official ABO page:
   `abo-listings.tar`, `abo-images-small.tar`, `images.csv.gz` (separate download: image_id -> path).
 

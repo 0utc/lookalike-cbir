@@ -15,6 +15,14 @@
 ```
 
 ---
+### 2026-12-27 — @Oussama — B2 — HTML entities in product names
+**Goal:** Remove HTML codes (e.g. "Ombr&eacute;") shown in product names.
+**Done:** scripts/fix_entities.py (in-place fix of the existing DBs), b2a_build_tiny.py now decodes names and brands on rebuild, docs/DATA.md updated, both release zips re-uploaded. Branch b2/fix-html-entities.
+**Findings / numbers:** 42 rows fixed in the full catalog, 1 in the tiny one; a second run fixes 0. 73 tests pass.
+**Problems & fixes:** The build script cleaned descriptions but not names or brands.
+**Decisions:** Fix in place so product ids and embeddings stay valid. Branches are stacked while PRs wait for review.
+**Next:** B4 on the real engine. Anyone with an old copy of the data can refresh it with fetch_data.py --force.
+
 ### 2026-12-27 — @Oussama — B3b — API on the real engine
 **Goal:** Replace the stub with the real retrieval engine in the API.
 **Done:** api/engine_factory.py (real engine if vectors exist, stub with a warning otherwise), EMBEDDINGS_DIR added to settings, search runs in a thread pool, tests/test_api_engine.py. Branch b3/real-engine.

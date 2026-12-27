@@ -29,27 +29,27 @@ Legend: ⬜ todo · 🟨 in progress · ✅ done · ⛔ blocked
 
 ## PACKAGE B — Aissati Oussama — Data, API & Evaluation
 *Only Oussama (and his Claude) edits this section.*
-Last updated: 2026-11-24
+Last updated: 2026-12-27
 
 | Task | Description | Tag | Status | Branch / PR | Notes |
 |------|-------------|-----|--------|-------------|-------|
 | B0 | Environment + GitHub repo setup | core | ✅ | PR #1 (merged) | |
-| B1 | DB schema + OpenAPI contracts | core | 🟨 | b1/contracts | drafts done, awaiting Bilal's review at kickoff |
-| B2a | Tiny catalog (500 products) | core | 🟨 | | archives downloading; due within 3 days of kickoff |
-| B2b | Full catalog + DB + data docs | core | ⬜ | | |
-| B3a | API core endpoints on stub | core | ⬜ | | |
-| B3b | API on real engine | core | ⬜ | | |
-| B3c | Filters + admin CRUD | opt | ⬜ | | |
-| B4 | Evaluation (Precision@K, 2-model comparison, threshold, failures) | core+opt | ⬜ | | |
-| B5 | Wireframes | core | ⬜ | | due weeks 1–2 |
+| B1 | DB schema + OpenAPI contracts | core | ✅ | b1/contracts | merged |
+| B2a | Tiny catalog (500 products) | core | ✅ | b2/tiny-catalog | Release data-tiny-v1 |
+| B2b | Full catalog + DB + data docs | core | ✅ | | 6,888 products, Release data-full-v1 |
+| B3a | API core endpoints on stub | core | ✅ | b3/api-stub | |
+| B3b | API on real engine | core | ✅ | b3/real-engine | 73 tests pass |
+| B3c | Filters + admin CRUD | opt | ⬜ | | filters done in B3a; admin routes left |
+| B4 | Evaluation (Precision@K, 2-model comparison, threshold, failures) | core+opt | 🟨 | | harness done; real-engine runs left |
+| B5 | Wireframes | core | ✅ | | docs/wireframes |
 | B6 | Test plan + execution | core | ⬜ | | |
-| B7 | Test-query set (~15 images) + judgements | core | ⬜ | | |
+| B7 | Test-query set (~15 images) + judgements | core | 🟨 | b7/test-queries | photos done; judgements left |
 | B8 | Report sections (B) | core | ⬜ | | |
 
 **Next 3 actions (B):**
-1. Kickoff with Bilal; merge both contract PRs; tag contracts-v1 (M0)
-2. B2a: category/image-count script, then 500-product tiny catalog (branch b2/tiny-catalog)
-3. Tiny shared PR: TASKS.md AGREED + owners + change-log acknowledgements
+1. Fix HTML entities in product names
+2. B4: evaluation on the real engine + threshold calibration
+3. B7: relevance judgements
 
 **Blocked / waiting on A:** none
 

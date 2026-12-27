@@ -11,14 +11,16 @@ from api.errors import ApiError, install_handlers
 from api.repository import Catalog
 from api.settings import Settings, load_settings
 from api.validation import read_validated_image
-from core import MODELS, StubEngine
+from core import MODELS
+
+from fastapi.concurrency import run_in_threadpool
+from api.engine_factory import build_engine
 
 
 def create_app(settings: Optional[Settings] = None, search_engine=None) -> FastAPI:
     settings = settings or load_settings()
     catalog = Catalog(settings.db_path)
-    # Stub until the real engine (A3) exists; same interface.
-    engine = search_engine or StubEngine(ids=catalog.all_ids())
+    engine = search_engine or build_engine(settings.embeddings_dir, catalog.all_ids())
 
     app = FastAPI(title="Lookalike API", version="0.1.0")
     app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
@@ -109,7 +111,8 @@ def create_app(settings: Optional[Settings] = None, search_engine=None) -> FastA
             if not candidates:  # filters match nothing: no need to call the engine
                 return search_response([])
         try:
-            out = engine.search(data, top_k=top_k, model=model, candidate_ids=candidates)
+            out = await run_in_threadpool(engine.search, data, top_k=top_k, model=model,
+                                          candidate_ids=candidates)
         except ValueError:
             raise ApiError(422, "invalid_image")
         by_id = {p["id"]: p for p in catalog.get_by_ids([h.id for h in out.hits])}

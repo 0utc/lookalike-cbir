@@ -42,14 +42,14 @@ Last updated: 2026-12-27
 | B3c | Filters + admin CRUD | opt | ⬜ | | filters done in B3a; admin routes left |
 | B4 | Evaluation (Precision@K, 2-model comparison, threshold, failures) | core+opt | ✅ | b4/real-eval | docs/RESULTS.md |
 | B5 | Wireframes | core | ✅ | | docs/wireframes |
-| B6 | Test plan + execution | core | ⬜ | | |
+| B6 | Test plan + execution | core | ✅ | b6/test-plan | docs/TEST_PLAN.md; API 14/16, manual 12/12 |
 | B7 | Test-query set (~15 images) + judgements | core | ✅ | b7/judgements | 26 queries judged; docs/RESULTS.md section 6 |
 | B8 | Report sections (B) | core | ⬜ | | |
 
 **Next 3 actions (B):**
-1. B6: test plan and execution
-2. B3c: admin routes
-3. B8: report sections (B)
+1. B3c: admin routes
+2. B8: report sections (B)
+3. REFERENCES.md check and final integration day
 
 **Blocked / waiting on A:** none
 

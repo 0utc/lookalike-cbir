@@ -15,6 +15,14 @@
 ```
 
 ---
+### 2026-12-27 — @Oussama — B6 — Test plan and execution
+**Goal:** Run the assignment's section 7 scenarios and record real results.
+**Done:** docs/TEST_PLAN.md, eval/run_scenarios.py, eval/results/api_scenarios.json. Branch b6/test-plan.
+**Findings / numbers:** pytest 77 passed; front-end 13 passed; API scenarios 14 PASS, 2 FAIL; manual M1-M12 all PASS (desktop, tablet width, phone).
+**Problems & fixes:** Node.js was missing: portable copy in project\tools\node, npm cache in cache\npm. R1/R2 fail on electronics (both models) and lamp (MobileNetV2), one image per category. Text "wooden" with photo qA04 returned nothing (probably the threshold, not verified).
+**Decisions:** Kept the FAILs and the pass rule; reported as limits.
+**Next:** B3c admin routes.
+
 ### 2026-12-27 — @Oussama — B7 — Relevance judgements
 **Goal:** Judge the top results of both models on the real test photos.
 **Done:** eval/judge_queries.py (local web page + report), tests/test_judge_queries.py, eval/judgements.csv, docs/RESULTS.md section 6. Branch b7/judgements.

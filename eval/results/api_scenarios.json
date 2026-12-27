@@ -1,0 +1,98 @@
+[
+  {
+    "id": "H1",
+    "scenario": "Suggestions cover several categories",
+    "actual": "24 products, 12 categories",
+    "pass": true
+  },
+  {
+    "id": "H2",
+    "scenario": "Suggestions change between visits",
+    "actual": "two calls compared",
+    "pass": true
+  },
+  {
+    "id": "V1",
+    "scenario": "Valid JPEG accepted",
+    "actual": "HTTP 200, 20 results",
+    "pass": true
+  },
+  {
+    "id": "V2",
+    "scenario": "Valid PNG accepted",
+    "actual": "HTTP 200, 20 results",
+    "pass": true
+  },
+  {
+    "id": "V3",
+    "scenario": "Valid WEBP accepted",
+    "actual": "HTTP 200, 20 results",
+    "pass": true
+  },
+  {
+    "id": "R1",
+    "scenario": "Relevance across categories (mobilenet_v2): 3 of top 5 in the query category",
+    "actual": "10/12 categories, missed: electronics, lamp",
+    "pass": false
+  },
+  {
+    "id": "K1",
+    "scenario": "Ranking sorted by score (mobilenet_v2)",
+    "actual": "12 queries checked",
+    "pass": true
+  },
+  {
+    "id": "R2",
+    "scenario": "Relevance across categories (dinov2_small): 3 of top 5 in the query category",
+    "actual": "11/12 categories, missed: electronics",
+    "pass": false
+  },
+  {
+    "id": "K2",
+    "scenario": "Ranking sorted by score (dinov2_small)",
+    "actual": "12 queries checked",
+    "pass": true
+  },
+  {
+    "id": "E1",
+    "scenario": "Text file rejected",
+    "actual": "HTTP 415: invalid_file_type",
+    "pass": true
+  },
+  {
+    "id": "E2",
+    "scenario": "File over 5 MB rejected",
+    "actual": "HTTP 413: file_too_large",
+    "pass": true
+  },
+  {
+    "id": "E3",
+    "scenario": "Corrupt JPEG rejected",
+    "actual": "HTTP 422: invalid_image",
+    "pass": true
+  },
+  {
+    "id": "E4",
+    "scenario": "Empty file rejected",
+    "actual": "HTTP 422: invalid_image",
+    "pass": true
+  },
+  {
+    "id": "T1",
+    "scenario": "Text search alone returns results",
+    "actual": "20 results",
+    "pass": true
+  },
+  {
+    "id": "T2",
+    "scenario": "Unknown word gives 'no relevant result'",
+    "actual": "0 results",
+    "pass": true
+  },
+  {
+    "id": "T3",
+    "scenario": "Out-of-catalog photo (watch) gives 'no relevant result'",
+    "actual": "0 results, threshold 0.46",
+    "pass": true
+  }
+]

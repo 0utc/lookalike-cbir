@@ -74,4 +74,26 @@ photos, and combine the image with a text filter.
 ## 5. Limits
 
 - The photo set is small (33 photos, one half from the web).
-- Relevance here is category membership; human relevance judgements are done separately (B7).
+- Sections 1 to 4 use category membership as relevance; section 6 uses human judgements.
+
+## 6. Human relevance judgements (B7)
+
+`python -m eval.judge_queries --report` (26 in-catalog photos, top 5 of each model)
+
+Relevant = same kind of object (a boot does not match a sneaker) and visibly similar in shape,
+colour or style. Results of both models were pooled and shuffled, without model names or scores.
+
+| Model | Photos | n | P@1 | P@5 | success@5 |
+|---|---|---|---|---|---|
+| MobileNetV2 | Phone (A) | 11 | 0.455 | 0.382 | 0.636 |
+| MobileNetV2 | Web (B) | 15 | 0.400 | 0.507 | 0.600 |
+| MobileNetV2 | All | 26 | 0.423 | 0.454 | 0.615 |
+| DINOv2-Small | Phone (A) | 11 | 0.727 | 0.764 | 0.818 |
+| DINOv2-Small | Web (B) | 15 | 0.600 | 0.653 | 0.800 |
+| DINOv2-Small | All | 26 | 0.654 | 0.700 | 0.808 |
+
+success@5 = share of queries with at least one relevant result in the top 5.
+
+DINOv2-Small is better on every measure. Limits: one judge and only 26 queries (one query is
+about 4 points). The A and B sets show different objects, so their gap does not measure
+phone against web photo quality.

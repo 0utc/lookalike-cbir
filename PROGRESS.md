@@ -43,13 +43,13 @@ Last updated: 2026-12-27
 | B4 | Evaluation (Precision@K, 2-model comparison, threshold, failures) | core+opt | ✅ | b4/real-eval | docs/RESULTS.md |
 | B5 | Wireframes | core | ✅ | | docs/wireframes |
 | B6 | Test plan + execution | core | ⬜ | | |
-| B7 | Test-query set (~15 images) + judgements | core | 🟨 | b7/test-queries | photos done; judgements left |
+| B7 | Test-query set (~15 images) + judgements | core | ✅ | b7/judgements | 26 queries judged; docs/RESULTS.md section 6 |
 | B8 | Report sections (B) | core | ⬜ | | |
 
 **Next 3 actions (B):**
-1. B7: relevance judgements
-2. B6: test plan and execution
-3. B3c: admin routes
+1. B6: test plan and execution
+2. B3c: admin routes
+3. B8: report sections (B)
 
 **Blocked / waiting on A:** none
 

@@ -15,6 +15,14 @@
 ```
 
 ---
+### 2026-12-27 — @Oussama — B7 — Relevance judgements
+**Goal:** Judge the top results of both models on the real test photos.
+**Done:** eval/judge_queries.py (local web page + report), tests/test_judge_queries.py, eval/judgements.csv, docs/RESULTS.md section 6. Branch b7/judgements.
+**Findings / numbers:** 26 in-catalog queries. P@5: 0.454 (mobilenet_v2) / 0.700 (dinov2_small). P@1: 0.423 / 0.654. success@5: 0.615 / 0.808.
+**Problems & fixes:** Category membership is too lenient as a relevance criterion (a boot is not a sneaker), so a stricter rule was used.
+**Decisions:** Pooled, shuffled, model-blind judging of the top 5. The 7 out-of-catalog photos are excluded.
+**Next:** B6 test plan. DINOv2-Small is more relevant but slower (see SERVING_CHECK.md): discuss in the report.
+
 ### 2026-12-27 — @Oussama — B4 — Evaluation, threshold and failure analysis
 **Goal:** Compare both models on the real engine, calibrate "no relevant result", analyse failures.
 **Done:** eval/run_eval.py on the real engine, eval/calibrate_threshold.py, eval/failure_analysis.py, tests/test_eval_twins.py, docs/RESULTS.md, two figures, thresholds.json added to the embeddings-v1 release. Branch b4/real-eval.

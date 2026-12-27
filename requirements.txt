@@ -1,17 +1,22 @@
-# Package B (Data, API & Evaluation) - base dependencies.
-# Versions are pinned later with `pip freeze` once everything is installed and tested.
+# Lookalike - Python dependencies (versions are pinned later with `pip freeze`).
+# API and data
 fastapi
 uvicorn[standard]
 sqlalchemy
 python-multipart
+python-dotenv
 pillow
 numpy
 pandas
+# Retrieval core: serving needs no PyTorch (extraction runs on Colab/Kaggle)
+onnxruntime
+faiss-cpu
+# Evaluation
 scikit-learn
 matplotlib
+# Tests and tools
 httpx
 pytest
 ruff
-python-dotenv
-faiss-cpu
 psutil
+onnx

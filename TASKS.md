@@ -91,3 +91,6 @@ Owner: `__________`  ·  Total ≈ 99 h
 | 2026-11-19 | v0.2: removed portfolio-only work; all assignment optional extensions (§10, §3.3) kept and spread across both packages | — |
 | 2026-11-19 | v0.3: separate devlog files per person | Aissati Oussama, Afallah Bilal |
 | 2026-11-21 | v0.4: repo is public (branch protection needs it on the Free plan); the assignment PDF is NOT committed to the repo (kept outside, git-ignored) | Aissati Oussama (Afallah Bilal to acknowledge) |
+| 2026-12-23 | A5 front-end done. Notes for B: (1) the admin screen calls POST/PUT/DELETE /api/v1/admin/products as in openapi.yaml, needs B3c; (2) brand filter is a text field (exact name) because the API has no brand list endpoint; optional: add GET /api/v1/brands. | Afallah Bilal (Aissati Oussama to approve in the PR) |
+
+

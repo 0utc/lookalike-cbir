@@ -15,6 +15,14 @@
 ```
 
 ---
+### 2026-12-27 — @Oussama — B3b — API on the real engine
+**Goal:** Replace the stub with the real retrieval engine in the API.
+**Done:** api/engine_factory.py (real engine if vectors exist, stub with a warning otherwise), EMBEDDINGS_DIR added to settings, search runs in a thread pool, tests/test_api_engine.py. Branch b3/real-engine.
+**Findings / numbers:** 73 tests pass. Neighbour check on 60 extra-view queries (full catalog): top-1 same category 52% (mobilenet_v2) / 57% (dinov2_small), same product in top 10: 42% / 47%, identical to Bilal's run. Real photo qA03 (two chairs, side view): top-3 are all rugs with both models (top-1 score 0.54 / 0.48).
+**Problems & fixes:** Local main was outdated (no retrieval_engine.py); fixed by merging origin/main. Found HTML entities in some product names (e.g. "Ombr&eacute;") and size variants sharing one image (ids 4087 and 4110).
+**Decisions:** The API refuses to start if embedding ids do not match the catalog ids, to avoid silently wrong results.
+**Next:** Fix HTML entities in names (ids unchanged), then B4 on the real engine: metrics, threshold calibration, failure analysis (include qA03). Account for shared images in same-product Recall@K.
+
 ### 2026-11-29 — @Oussama — B4a — Evaluation harness on the stub
 **Goal:** Engine-independent evaluation harness (Precision@K, same-product Recall@K, MRR), validated on the stub before the real vectors exist.
 **Done:** eval/metrics.py (precision_at_k, hit_at_k, reciprocal_rank), eval/run_eval.py (category task + same-product task, JSON output in eval/results/, markdown table), tests/test_eval_metrics.py. Branch b4/eval-harness.

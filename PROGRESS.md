@@ -47,9 +47,9 @@ Last updated: 2026-12-27
 | B8 | Report sections (B) | core | ⬜ | | |
 
 **Next 3 actions (B):**
-1. Fix HTML entities in product names
-2. B4: evaluation on the real engine + threshold calibration
-3. B7: relevance judgements
+1. B4: evaluation on the real engine + threshold calibration
+2. B7: relevance judgements
+3. B6: test plan and execution
 
 **Blocked / waiting on A:** none
 

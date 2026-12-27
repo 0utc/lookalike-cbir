@@ -223,7 +223,8 @@ def fill_db(chosen):
         cur = con.execute(
             "INSERT INTO products (source_id,name,category_id,brand,description,price,currency,"
             "stock_quantity,image_path,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-            (r["item_id"], r["name_en"], cat_id[r["slug"]], r["brand_en"], r.get("description"),
+            (r["item_id"], html.unescape(r["name_en"]), cat_id[r["slug"]],
+             html.unescape(r["brand_en"]) if r["brand_en"] else None, r.get("description"),
              price, "EUR", stock, r["main_path"], now, now))
         for p in r["extra_paths"]:
             con.execute("INSERT INTO product_images (product_id,image_path) VALUES (?,?)",

@@ -1,0 +1,284 @@
+{
+  "mobilenet_v2": {
+    "threshold": 0.6575,
+    "balanced_accuracy": 0.692,
+    "leave_one_out": 0.407,
+    "n_in": 26,
+    "n_out": 7,
+    "scores": {
+      "qA01": {
+        "category": "beauty",
+        "top1": 0.7179
+      },
+      "qA02": {
+        "category": "bed",
+        "top1": 0.6397
+      },
+      "qA03": {
+        "category": "chair",
+        "top1": 0.5415
+      },
+      "qA04": {
+        "category": "chair",
+        "top1": 0.5055
+      },
+      "qA05": {
+        "category": "electronics",
+        "top1": 0.6691
+      },
+      "qA06": {
+        "category": "lamp",
+        "top1": 0.6459
+      },
+      "qA07": {
+        "category": "other",
+        "top1": 0.516
+      },
+      "qA08": {
+        "category": "other",
+        "top1": 0.481
+      },
+      "qA09": {
+        "category": "other",
+        "top1": 0.536
+      },
+      "qA10": {
+        "category": "other",
+        "top1": 0.649
+      },
+      "qA11": {
+        "category": "other",
+        "top1": 0.5857
+      },
+      "qA12": {
+        "category": "other",
+        "top1": 0.4509
+      },
+      "qA13": {
+        "category": "other",
+        "top1": 0.4461
+      },
+      "qA14": {
+        "category": "pillow",
+        "top1": 0.7418
+      },
+      "qA15": {
+        "category": "pillow",
+        "top1": 0.8462
+      },
+      "qA16": {
+        "category": "rug",
+        "top1": 0.5639
+      },
+      "qA17": {
+        "category": "shoes",
+        "top1": 0.5053
+      },
+      "qA18": {
+        "category": "table",
+        "top1": 0.6799
+      },
+      "qB01": {
+        "category": "beauty",
+        "top1": 0.4726
+      },
+      "qB02": {
+        "category": "chair",
+        "top1": 0.7645
+      },
+      "qB03": {
+        "category": "chair",
+        "top1": 0.4978
+      },
+      "qB04": {
+        "category": "chair",
+        "top1": 0.5201
+      },
+      "qB05": {
+        "category": "electronics",
+        "top1": 0.7397
+      },
+      "qB06": {
+        "category": "jewelry",
+        "top1": 0.5163
+      },
+      "qB07": {
+        "category": "jewelry",
+        "top1": 0.6667
+      },
+      "qB08": {
+        "category": "lamp",
+        "top1": 0.6321
+      },
+      "qB09": {
+        "category": "lamp",
+        "top1": 0.5768
+      },
+      "qB10": {
+        "category": "pillow",
+        "top1": 0.5043
+      },
+      "qB11": {
+        "category": "pillow",
+        "top1": 0.5396
+      },
+      "qB12": {
+        "category": "rug",
+        "top1": 0.5213
+      },
+      "qB13": {
+        "category": "shoes",
+        "top1": 0.4805
+      },
+      "qB14": {
+        "category": "shoes",
+        "top1": 0.8184
+      },
+      "qB15": {
+        "category": "shoes",
+        "top1": 0.6659
+      }
+    }
+  },
+  "dinov2_small": {
+    "threshold": 0.6309,
+    "balanced_accuracy": 0.712,
+    "leave_one_out": 0.497,
+    "n_in": 26,
+    "n_out": 7,
+    "scores": {
+      "qA01": {
+        "category": "beauty",
+        "top1": 0.6382
+      },
+      "qA02": {
+        "category": "bed",
+        "top1": 0.6016
+      },
+      "qA03": {
+        "category": "chair",
+        "top1": 0.4813
+      },
+      "qA04": {
+        "category": "chair",
+        "top1": 0.598
+      },
+      "qA05": {
+        "category": "electronics",
+        "top1": 0.5025
+      },
+      "qA06": {
+        "category": "lamp",
+        "top1": 0.6737
+      },
+      "qA07": {
+        "category": "other",
+        "top1": 0.5913
+      },
+      "qA08": {
+        "category": "other",
+        "top1": 0.448
+      },
+      "qA09": {
+        "category": "other",
+        "top1": 0.433
+      },
+      "qA10": {
+        "category": "other",
+        "top1": 0.6236
+      },
+      "qA11": {
+        "category": "other",
+        "top1": 0.3893
+      },
+      "qA12": {
+        "category": "other",
+        "top1": 0.5061
+      },
+      "qA13": {
+        "category": "other",
+        "top1": 0.3627
+      },
+      "qA14": {
+        "category": "pillow",
+        "top1": 0.7775
+      },
+      "qA15": {
+        "category": "pillow",
+        "top1": 0.824
+      },
+      "qA16": {
+        "category": "rug",
+        "top1": 0.4668
+      },
+      "qA17": {
+        "category": "shoes",
+        "top1": 0.53
+      },
+      "qA18": {
+        "category": "table",
+        "top1": 0.6388
+      },
+      "qB01": {
+        "category": "beauty",
+        "top1": 0.4868
+      },
+      "qB02": {
+        "category": "chair",
+        "top1": 0.8218
+      },
+      "qB03": {
+        "category": "chair",
+        "top1": 0.3197
+      },
+      "qB04": {
+        "category": "chair",
+        "top1": 0.3989
+      },
+      "qB05": {
+        "category": "electronics",
+        "top1": 0.7069
+      },
+      "qB06": {
+        "category": "jewelry",
+        "top1": 0.4001
+      },
+      "qB07": {
+        "category": "jewelry",
+        "top1": 0.7883
+      },
+      "qB08": {
+        "category": "lamp",
+        "top1": 0.6568
+      },
+      "qB09": {
+        "category": "lamp",
+        "top1": 0.5903
+      },
+      "qB10": {
+        "category": "pillow",
+        "top1": 0.5635
+      },
+      "qB11": {
+        "category": "pillow",
+        "top1": 0.3478
+      },
+      "qB12": {
+        "category": "rug",
+        "top1": 0.5642
+      },
+      "qB13": {
+        "category": "shoes",
+        "top1": 0.5524
+      },
+      "qB14": {
+        "category": "shoes",
+        "top1": 0.7758
+      },
+      "qB15": {
+        "category": "shoes",
+        "top1": 0.7758
+      }
+    }
+  }
+}

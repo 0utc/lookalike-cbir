@@ -40,16 +40,16 @@ Last updated: 2026-12-27
 | B3a | API core endpoints on stub | core | ✅ | b3/api-stub | |
 | B3b | API on real engine | core | ✅ | b3/real-engine | 73 tests pass |
 | B3c | Filters + admin CRUD | opt | ⬜ | | filters done in B3a; admin routes left |
-| B4 | Evaluation (Precision@K, 2-model comparison, threshold, failures) | core+opt | 🟨 | | harness done; real-engine runs left |
+| B4 | Evaluation (Precision@K, 2-model comparison, threshold, failures) | core+opt | ✅ | b4/real-eval | docs/RESULTS.md |
 | B5 | Wireframes | core | ✅ | | docs/wireframes |
 | B6 | Test plan + execution | core | ⬜ | | |
 | B7 | Test-query set (~15 images) + judgements | core | 🟨 | b7/test-queries | photos done; judgements left |
 | B8 | Report sections (B) | core | ⬜ | | |
 
 **Next 3 actions (B):**
-1. B4: evaluation on the real engine + threshold calibration
-2. B7: relevance judgements
-3. B6: test plan and execution
+1. B7: relevance judgements
+2. B6: test plan and execution
+3. B3c: admin routes
 
 **Blocked / waiting on A:** none
 

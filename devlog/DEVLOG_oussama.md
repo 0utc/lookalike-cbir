@@ -15,6 +15,14 @@
 ```
 
 ---
+### 2026-12-27 — @Oussama — B4 — Evaluation, threshold and failure analysis
+**Goal:** Compare both models on the real engine, calibrate "no relevant result", analyse failures.
+**Done:** eval/run_eval.py on the real engine, eval/calibrate_threshold.py, eval/failure_analysis.py, tests/test_eval_twins.py, docs/RESULTS.md, two figures, thresholds.json added to the embeddings-v1 release. Branch b4/real-eval.
+**Findings / numbers:** 600 queries: P@10 0.933 (mobilenet_v2) / 0.969 (dinov2_small); same-product R@10 0.345 / 0.413. Real photos top-1 right category: 17/26 / 20/26. Threshold leave-one-out balanced accuracy: 0.407 / 0.497.
+**Problems & fixes:** Top-1 similarity does not separate in-catalog from out-of-catalog photos. Size variants share images, so they count as one item.
+**Decisions:** Permissive heuristic thresholds (0.46 / 0.31) instead of the "best" ones, which reject most valid photos.
+**Next:** B7 relevance judgements, then B6 test plan.
+
 ### 2026-12-27 — @Oussama — B2 — HTML entities in product names
 **Goal:** Remove HTML codes (e.g. "Ombr&eacute;") shown in product names.
 **Done:** scripts/fix_entities.py (in-place fix of the existing DBs), b2a_build_tiny.py now decodes names and brands on rebuild, docs/DATA.md updated, both release zips re-uploaded. Branch b2/fix-html-entities.

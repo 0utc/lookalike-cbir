@@ -2,10 +2,10 @@
 
 Task 1 (category): query = a catalog image, relevant = other products of the same category -> P@K.
 Task 2 (same product): query = an extra view of a product, relevant = that product -> Recall@K, MRR@10.
+Products sharing the same main image (size variants) count as one item.
 
 Run from the repo root:
-    python -m eval.run_eval --n 200
-Defaults: full catalog (data/catalog_full.db, data/images_full). Results go to eval/results/.
+    python -m eval.run_eval --engine real --n 600
 """
 import argparse
 import json
@@ -17,6 +17,7 @@ from pathlib import Path
 from statistics import mean
 
 from core import MODELS, StubEngine
+from core.retrieval_engine import RetrievalEngine
 from eval.metrics import hit_at_k, precision_at_k, reciprocal_rank
 
 KS = (1, 5, 10)
@@ -24,16 +25,20 @@ SEED = 42
 DATA = Path(os.environ.get("DATA_DIR", "data"))
 
 
-def make_engine(name: str, ids: list):
-    """Engine factory. The real engine (A3) will be added here."""
+def make_engine(name: str, ids: list, embeddings_dir: Path):
+    """Engine factory. The threshold is disabled: we evaluate the raw ranking."""
     if name == "stub":
-        return StubEngine(ids=ids, threshold=0.0)  # threshold off: we evaluate the raw ranking
-    raise SystemExit(f"Engine '{name}' not available yet (waiting for A3).")
+        return StubEngine(ids=ids, threshold=0.0)
+    engine = RetrievalEngine(embeddings_dir, persist=False)
+    if set(engine.ids.tolist()) != set(ids):
+        raise SystemExit("Embeddings do not match the catalog.")
+    engine.thresholds = {m: 0.0 for m in MODELS}
+    return engine
 
 
 def load_catalog(db_path: Path):
     con = sqlite3.connect(db_path)
-    cat_of = dict(con.execute("SELECT id, category_id FROM products"))
+    cat_of = dict(con.execute("SELECT p.id, c.slug FROM products p JOIN categories c ON c.id = p.category_id"))
     main_img = dict(con.execute("SELECT id, image_path FROM products"))
     extras = defaultdict(list)
     for pid, path in con.execute("SELECT product_id, image_path FROM product_images ORDER BY id"):
@@ -42,8 +47,16 @@ def load_catalog(db_path: Path):
     return cat_of, main_img, extras
 
 
-def category_task(engine, model, qids, cat_of, main_img, images_dir):
-    """P@K and per-category P@10, query = main image of each sampled product (itself excluded)."""
+def find_twins(main_img: dict) -> dict:
+    """{id: ids of all products with the same main image, itself included}."""
+    by_image = defaultdict(set)
+    for pid, path in main_img.items():
+        by_image[path].add(pid)
+    return {pid: by_image[path] for pid, path in main_img.items()}
+
+
+def category_task(engine, model, qids, cat_of, main_img, twins, images_dir):
+    """P@K and per-category P@10, query = main image (itself and its twins excluded)."""
     ids = sorted(cat_of)
     by_cat = defaultdict(set)
     for pid, c in cat_of.items():
@@ -53,9 +66,9 @@ def category_task(engine, model, qids, cat_of, main_img, images_dir):
     for qid in qids:
         data = (images_dir / main_img[qid]).read_bytes()
         out = engine.search(data, top_k=max(KS), model=model,
-                            candidate_ids=[i for i in ids if i != qid])
+                            candidate_ids=[i for i in ids if i not in twins[qid]])
         ranked = [h.id for h in out.hits]
-        relevant = by_cat[cat_of[qid]] - {qid}
+        relevant = by_cat[cat_of[qid]] - twins[qid]
         for k in KS:
             scores[k].append(precision_at_k(ranked, relevant, k))
         per_cat[cat_of[qid]].append(precision_at_k(ranked, relevant, 10))
@@ -63,13 +76,14 @@ def category_task(engine, model, qids, cat_of, main_img, images_dir):
             {c: mean(v) for c, v in sorted(per_cat.items())})
 
 
-def same_product_task(engine, model, qids, extras, images_dir, rng):
+def same_product_task(engine, model, qids, extras, twins, images_dir, rng):
     """Recall@K and MRR@10, query = one extra view of each sampled product."""
     hits = {k: [] for k in KS}
     rr = []
     for qid in qids:
         data = (images_dir / rng.choice(extras[qid])).read_bytes()
-        ranked = [h.id for h in engine.search(data, top_k=max(KS), model=model).hits]
+        out = engine.search(data, top_k=max(KS), model=model)
+        ranked = [qid if h.id in twins[qid] else h.id for h in out.hits]
         for k in KS:
             hits[k].append(hit_at_k(ranked, qid, k))
         rr.append(reciprocal_rank(ranked, qid))
@@ -80,20 +94,22 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", type=Path, default=DATA / "catalog_full.db")
     ap.add_argument("--images", type=Path, default=DATA / "images_full")
-    ap.add_argument("--engine", default="stub")
+    ap.add_argument("--embeddings", type=Path, default=DATA / "embeddings")
+    ap.add_argument("--engine", default="real", choices=["real", "stub"])
     ap.add_argument("--models", nargs="+", default=list(MODELS), choices=MODELS)
-    ap.add_argument("--n", type=int, default=200, help="queries per task")
+    ap.add_argument("--n", type=int, default=600, help="queries per task")
     args = ap.parse_args()
 
     cat_of, main_img, extras = load_catalog(args.db)
-    engine = make_engine(args.engine, sorted(cat_of))
-    rng = random.Random(SEED)
-    qids = rng.sample(sorted(cat_of), min(args.n, len(cat_of)))
+    twins = find_twins(main_img)
+    engine = make_engine(args.engine, sorted(cat_of), args.embeddings)
+    qids = random.Random(SEED).sample(sorted(cat_of), min(args.n, len(cat_of)))
     result = {"engine": args.engine, "db": args.db.name, "n_queries": len(qids), "seed": SEED, "models": {}}
 
     for model in args.models:
-        p, per_cat = category_task(engine, model, qids, cat_of, main_img, args.images)
-        r = same_product_task(engine, model, qids, extras, args.images, random.Random(SEED))
+        print(f"Evaluating {model}...", flush=True)
+        p, per_cat = category_task(engine, model, qids, cat_of, main_img, twins, args.images)
+        r = same_product_task(engine, model, qids, extras, twins, args.images, random.Random(SEED))
         result["models"][model] = {"category": p, "per_category_P@10": per_cat, "same_product": r}
 
     out_dir = Path(__file__).parent / "results"

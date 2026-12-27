@@ -1,0 +1,27 @@
+{
+  "mobilenet_v2": {
+    "real_photos_top1": {
+      "A": "7/11",
+      "B": "10/15"
+    },
+    "catalog_confusions": {
+      "chair -> sofa": 9,
+      "sofa -> chair": 4,
+      "lamp -> electronics": 2,
+      "lamp -> chair": 1,
+      "wall_art -> lamp": 1
+    }
+  },
+  "dinov2_small": {
+    "real_photos_top1": {
+      "A": "9/11",
+      "B": "11/15"
+    },
+    "catalog_confusions": {
+      "chair -> sofa": 3,
+      "lamp -> chair": 2,
+      "lamp -> beauty": 1,
+      "sofa -> chair": 1
+    }
+  }
+}

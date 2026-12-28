@@ -21,18 +21,10 @@ see `docs/test_queries/B/manifest.csv` and `REFERENCES.md`. The two halves show 
 - Variety on purpose: plain and cluttered backgrounds, top and side views, day and evening light,
   and a few **hard cases** (partly visible object, object next to another category) used in the failure analysis.
 - The files are prepared with `python scripts/a7_prepare_queries.py` (see the script header).
-
-## Planned coverage (15 photos)
-Categories missing from the B half come first.
-
-| Category | Photos | Remark |
-|----------|--------|--------|
-| sofa | 2 | not covered by B |
-| table | 2 | not covered by B |
-| wall_art | 2 | not covered by B; one round object for the look-alike discussion |
-| bed | 1 | not covered by B |
-| shoes, chair, lamp, pillow, rug | 1 each | real photos to compare with the clean web photos of B |
-| beauty, electronics, jewelry | 1 each | small objects, harder framing |
+## Coverage obtained (18 photos)
+- **In a catalog category (11 photos, 9 categories):** beauty 1, bed 1, chair 2, electronics 1, lamp 1, pillow 2, rug 1, shoes 1, table 1.
+- **Out of the catalog (7 photos):** fan, keyboard, mouse, mouthwash, pizza cutter, scooter, watch. No keyboard or mouse exists in the catalog; these queries test the "no relevant result" rule and look-alikes between categories.
+- Not covered by either half (A or B): sofa and wall_art.
 
 ## Queries
 <!-- A-TABLE-START -->

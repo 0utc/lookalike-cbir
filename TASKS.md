@@ -92,5 +92,5 @@ Owner: `__________`  ·  Total ≈ 99 h
 | 2026-11-19 | v0.3: separate devlog files per person | Aissati Oussama, Afallah Bilal |
 | 2026-11-21 | v0.4: repo is public (branch protection needs it on the Free plan); the assignment PDF is NOT committed to the repo (kept outside, git-ignored) | Aissati Oussama (Afallah Bilal to acknowledge) |
 | 2026-12-23 | A5 front-end done. Notes for B: (1) the admin screen calls POST/PUT/DELETE /api/v1/admin/products as in openapi.yaml, needs B3c; (2) brand filter is a text field (exact name) because the API has no brand list endpoint; optional: add GET /api/v1/brands. | Afallah Bilal (Aissati Oussama to approve in the PR) |
-
+| 2026-12-24 | A7 done: 18 own phone photos in docs/test_queries/A/ (11 in 9 catalog categories, 7 "other" = not in the catalog), committed with EXIF removed. manifest.csv has the same columns as B's plus taken_on and object; category "other" must be excluded from category accuracy and can feed the threshold calibration (B4). | Afallah Bilal (Aissati Oussama to approve in the PR) |
 

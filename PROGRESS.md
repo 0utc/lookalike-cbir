@@ -67,16 +67,15 @@ Last updated: 2026-11-26
 | A4 | CPU serving check | core | ✅ | a2/feature-extraction | ONNX Runtime FP32 kept, no int8 needed. mobilenet_v2: p50 21 ms / p95 28 ms; dinov2_small: p50 215 ms / p95 433 ms; peak RAM 1500 MB. Numbers in docs/SERVING_CHECK.md |
 | A5 | Front-end (+ filters, similarity indicator, admin UI) | core+opt | ✅ | a5/frontend | React+Vite+Tailwind, theme Linen/Navy/Amber, French UI; 13 tests; admin screen follows openapi but needs B3c routes |
 | A6 | Install & usage guide | core | ✅ | a6/install-guide | README rewritten + scripts/fetch_data.py; followed step by step on a fresh copy (Linux): 61 tests, API health, 13 front-end tests, build OK. To re-check on Windows during review |
-| A7 | Test-query set (~15 images) | core | ⬜ | | |
+| A7 | Test-query set (~15 images) | core | ✅ | a7/test-queries | 18 phone photos qA01-qA18 (11 in 9 catalog categories, 7 out-of-catalog), EXIF/GPS removed, provenance in docs/TEST_QUERIES.md. First look, top-1 in the right category: mobilenet_v2 7/11, dinov2_small 9/11; look-alikes: rug->wall_art, fan->lamp, watch->jewelry |
 | A8 | Short demo | core | ⬜ | | |
 | A9 | Report sections (A) | core | ⬜ | | |
 
 
 "Next 3 actions (A)"
-1. A7: ~15 test-query photos (docs/TEST_QUERIES.md); A8: short demo
-2. A9: report sections (A) incl. "CBIR explained"
-3. Waiting on B: B3b (real engine in api/main.py, snippet in preview_api.py), B3c (admin routes), B4 (thresholds.json)
-
+1. A8: short demo (narrated screen recording of the main scenarios)
+2. A9: report sections (A), incl. "CBIR explained", model comparison and the A7 look-alike cases (rug/wall_art, fan/lamp)
+3. Waiting on B: B3b (real engine in api/main.py), B3c (admin routes), B4/B7 judgements + thresholds.json
 **Blocked / waiting on B:** B3b (API on the real engine: snippet in the A3 notes), B4 (threshold calibration in thresholds.json)
 
 ---

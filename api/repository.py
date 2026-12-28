@@ -1,6 +1,7 @@
-"""Read access to the catalog DB (SQLAlchemy engine, plain SQL)."""
+"""Access to the catalog DB (SQLAlchemy engine, plain SQL)."""
 import random
 from collections import defaultdict
+from datetime import datetime, timezone
 from pathlib import Path
 
 from sqlalchemy import bindparam, create_engine, text
@@ -19,6 +20,10 @@ def to_product(r) -> dict:
         "stock_quantity": r["stock_quantity"], "in_stock": r["stock_quantity"] > 0,
         "image_url": "/images/" + r["image_path"],
     }
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
 def build_where(q=None, category=None, min_price=None, max_price=None, brand=None, in_stock=None):
@@ -105,3 +110,39 @@ class Catalog:
                     picked.append(by_cat[c].pop())
         rng.shuffle(picked)
         return self.get_by_ids(picked)
+
+    # ---- admin writes: the callback updates the vectors inside the transaction,
+    # so the DB change is rolled back if the engine fails.
+    def category_id(self, slug: str):
+        rows = self._rows("SELECT id FROM categories WHERE slug = :slug", slug=slug)
+        return rows[0]["id"] if rows else None
+
+    def get_image_path(self, product_id: int):
+        rows = self._rows("SELECT image_path FROM products WHERE id = :id", id=product_id)
+        return rows[0]["image_path"] if rows else None
+
+    def create(self, fields: dict, on_insert) -> int:
+        """Insert a product; fields keys are column names set by the code, never by the client."""
+        now = utc_now()
+        row = {**fields, "currency": "EUR", "created_at": now, "updated_at": now}
+        sql = (f"INSERT INTO products ({', '.join(row)}) "
+               f"VALUES ({', '.join(':' + k for k in row)})")
+        with self.db.begin() as c:
+            product_id = c.execute(text(sql), row).lastrowid
+            on_insert(product_id)
+        return product_id
+
+    def update(self, product_id: int, fields: dict, on_update=None) -> None:
+        row = {**fields, "updated_at": utc_now()}
+        sql = f"UPDATE products SET {', '.join(f'{k} = :{k}' for k in row)} WHERE id = :id"
+        with self.db.begin() as c:
+            c.execute(text(sql), {**row, "id": product_id})
+            if on_update:
+                on_update()
+
+    def delete(self, product_id: int, on_delete) -> None:
+        with self.db.begin() as c:
+            # SQLite does not cascade unless foreign keys are enabled, so delete the views too
+            c.execute(text("DELETE FROM product_images WHERE product_id = :id"), {"id": product_id})
+            c.execute(text("DELETE FROM products WHERE id = :id"), {"id": product_id})
+            on_delete()

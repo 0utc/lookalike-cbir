@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { createProduct, deleteProduct, getCategories, getProducts, updateProduct } from "../api";
 import ErrorBanner from "../components/ErrorBanner";
+import Pagination from "../components/Pagination";
 import { formatPrice, t } from "../i18n";
 import { validateImage } from "../validate";
 
@@ -113,11 +114,7 @@ export default function Admin() {
           </li>
         ))}
       </ul>
-      <div className="flex items-center justify-center gap-3 text-sm">
-        <button type="button" className="btn-secondary" disabled={page <= 1} onClick={() => setPage(page - 1)}>{t("admin.prev")}</button>
-        <span>{page} / {lastPage}</span>
-        <button type="button" className="btn-secondary" disabled={page >= lastPage} onClick={() => setPage(page + 1)}>{t("admin.next")}</button>
-      </div>
+      <Pagination page={page} last={lastPage} onChange={setPage} />
     </div>
   );
 }

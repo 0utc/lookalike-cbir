@@ -15,6 +15,14 @@
 ```
 
 ---
+### 2026-12-28 — @Oussama — B3c — Admin routes and admin page pagination
+**Goal:** Add product create, update and delete to the API, keeping the search vectors in sync.
+**Done:** api/admin.py, write methods in api/repository.py, router added in api/main.py, tests/test_admin.py, numbered pagination (frontend/src/components/Pagination.jsx, pages/Admin.jsx). Branch b3/admin-routes.
+**Findings / numbers:** pytest passes (18 new tests). Manual checks on a copy of the data: 5/5 pass (wrong token, add, search with both models, edit price and image, delete).
+**Problems & fixes:** The admin list had 345 pages with only previous/next, so numbered pages were added. Known limit: the admin screen does not send empty fields, so an existing brand or description cannot be cleared.
+**Decisions:** Vectors are updated inside the DB transaction, so an engine error rolls the change back. Uploaded images go to images_full/admin/ under random names; only those are deleted, because dataset images can be shared between products. An empty ADMIN_TOKEN disables the admin routes. No brand-list endpoint (not in the contract).
+**Next:** B8 report sections.
+
 ### 2026-12-27 — @Oussama — B6 — Test plan and execution
 **Goal:** Run the assignment's section 7 scenarios and record real results.
 **Done:** docs/TEST_PLAN.md, eval/run_scenarios.py, eval/results/api_scenarios.json. Branch b6/test-plan.

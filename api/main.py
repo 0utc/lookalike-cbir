@@ -7,6 +7,7 @@ from fastapi import APIRouter, FastAPI, File, Form, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
+from api.admin import admin_router
 from api.errors import ApiError, install_handlers
 from api.repository import Catalog
 from api.settings import Settings, load_settings
@@ -120,5 +121,6 @@ def create_app(settings: Optional[Settings] = None, search_engine=None) -> FastA
                    for i, h in enumerate((h for h in out.hits if h.id in by_id), start=1)]
         return search_response(results, out)
 
+    api.include_router(admin_router(catalog, engine, settings.images_dir, settings.admin_token))
     app.include_router(api)
     return app

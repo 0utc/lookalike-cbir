@@ -29,7 +29,7 @@ Legend: ⬜ todo · 🟨 in progress · ✅ done · ⛔ blocked
 
 ## PACKAGE B — Aissati Oussama — Data, API & Evaluation
 *Only Oussama (and his Claude) edits this section.*
-Last updated: 2026-12-27
+Last updated: 2026-12-28
 
 | Task | Description | Tag | Status | Branch / PR | Notes |
 |------|-------------|-----|--------|-------------|-------|
@@ -39,7 +39,7 @@ Last updated: 2026-12-27
 | B2b | Full catalog + DB + data docs | core | ✅ | | 6,888 products, Release data-full-v1 |
 | B3a | API core endpoints on stub | core | ✅ | b3/api-stub | |
 | B3b | API on real engine | core | ✅ | b3/real-engine | 73 tests pass |
-| B3c | Filters + admin CRUD | opt | ⬜ | | filters done in B3a; admin routes left |
+| B3c | Filters + admin CRUD | opt | ✅ | b3/admin-routes | admin routes + numbered pagination; manual checks 5/5 |
 | B4 | Evaluation (Precision@K, 2-model comparison, threshold, failures) | core+opt | ✅ | b4/real-eval | docs/RESULTS.md |
 | B5 | Wireframes | core | ✅ | | docs/wireframes |
 | B6 | Test plan + execution | core | ✅ | b6/test-plan | docs/TEST_PLAN.md; API 14/16, manual 12/12 |
@@ -47,9 +47,9 @@ Last updated: 2026-12-27
 | B8 | Report sections (B) | core | ⬜ | | |
 
 **Next 3 actions (B):**
-1. B3c: admin routes
-2. B8: report sections (B)
-3. REFERENCES.md check and final integration day
+1. B8: report sections (B)
+2. REFERENCES.md check
+3. Final integration day
 
 **Blocked / waiting on A:** none
 

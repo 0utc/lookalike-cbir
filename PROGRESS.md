@@ -29,7 +29,7 @@ Legend: ⬜ todo · 🟨 in progress · ✅ done · ⛔ blocked
 
 ## PACKAGE B — Aissati Oussama — Data, API & Evaluation
 *Only Oussama (and his Claude) edits this section.*
-Last updated: 2026-12-28
+Last updated: 2026-12-30
 
 | Task | Description | Tag | Status | Branch / PR | Notes |
 |------|-------------|-----|--------|-------------|-------|
@@ -44,14 +44,14 @@ Last updated: 2026-12-28
 | B5 | Wireframes | core | ✅ | | docs/wireframes |
 | B6 | Test plan + execution | core | ✅ | b6/test-plan | docs/TEST_PLAN.md; API 14/16, manual 12/12 |
 | B7 | Test-query set (~15 images) + judgements | core | ✅ | b7/judgements | 26 queries judged; docs/RESULTS.md section 6 |
-| B8 | Report sections (B) | core | ⬜ | | |
+| B8 | Report sections (B) | core | ✅ | b8/report | report/main.tex + report/Rapport_Lookalike.pdf |
 
 **Next 3 actions (B):**
-1. B8: report sections (B)
-2. REFERENCES.md check
-3. Final integration day
+1. REFERENCES.md check
+2. Final integration day (fresh clone, full test plan)
+3. Tag v1.0
 
-**Blocked / waiting on A:** none
+**Blocked / waiting on A:** A8 demo (needed for the final submission)
 
 ---
 

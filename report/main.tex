@@ -1,0 +1,1169 @@
+% =====================================================================
+%  RAPPORT : Lookalike - recherche de produits par similarité visuelle (CBIR)
+%  Compilation : pdfLaTeX (TeXworks + MiKTeX), 3 passes.
+%  Toutes les images (logos, captures, figures) sont dans le dossier figures/.
+% =====================================================================
+\documentclass[12pt,a4paper,oneside,openany]{book}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{fancyhdr}
+\usepackage{emptypage}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage{xurl}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!50!black}
+
+\onehalfspacing
+\emergencystretch=3em
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{itemsep=1pt,topsep=3pt}
+\graphicspath{{figures/}}
+\captionsetup{font=small,labelfont=bf}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{3}
+
+% ------------------------- informations du document -------------------
+\newcommand{\titredoc}{Application Web E-commerce avec Recherche d'Articles par image}
+\newcommand{\auteurA}{Afallah Bilal}
+\newcommand{\auteurB}{Aissati Oussama}
+\newcommand{\encadrant}{Pr.~El Wardani Dadi}
+\newcommand{\annee}{2026--2027}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+
+% ------------------------- images --------------------------------------
+% \img[options]{fichier} : affiche un cadre "image manquante" si le fichier est absent.
+\newcommand{\img}[2][]{\IfFileExists{figures/#2}{\includegraphics[#1]{#2}}%
+  {\fbox{\parbox[c][2.5cm][c]{0.9\linewidth}{\centering\ttfamily\small image manquante : \detokenize{#2}}}}}
+% Logos : même boîte pour les trois. Ajuster l'échelle (ex. 0.9 ou 1.1) si l'un paraît plus grand.
+\newcommand{\echelleUAE}{1}
+\newcommand{\echelleFSTHB}{1.45}
+\newcommand{\echelleFSTH}{1}
+\newcommand{\logo}[2]{\parbox[c][3cm][c]{0.31\textwidth}{\centering
+  \scalebox{#1}{\img[width=3.4cm,height=2.6cm,keepaspectratio]{#2}}}}
+
+% ------------------------- titres de chapitres ------------------------
+% (définis sans extension : on redéfinit directement les commandes de la classe book)
+\makeatletter
+% Chapitre numéroté : une page entière avec le titre encadré de traits (comme le modèle).
+\renewcommand{\@makechapterhead}[1]{%
+  \thispagestyle{empty}\vspace*{0.16\textheight}%
+  {\centering\normalfont\bfseries
+   \rule{\textwidth}{1.8pt}\par\vspace{3pt}\rule{\textwidth}{0.4pt}\par\vspace{1.4cm}%
+   {\Large \@chapapp~\thechapter{} : #1}\par\vspace{1.4cm}%
+   \rule{\textwidth}{0.4pt}\par\vspace{3pt}\rule{\textwidth}{1.8pt}\par}%
+  \clearpage}
+% Chapitre sans numéro (résumé, introduction, conclusion, références...)
+\renewcommand{\@makeschapterhead}[1]{%
+  {\normalfont\bfseries\Huge #1\par\vspace{2pt}\hrule\vspace{16pt}}}
+\makeatother
+\renewcommand{\thesection}{\arabic{chapter}.\arabic{section}}
+
+% ------------------------- en-têtes et pieds de page ------------------
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\mdseries\scshape\leftmark}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\chaptermark}[1]{\markboth{\csname @chapapp\endcsname~\thechapter.\ #1}{}}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\small\mdseries\scshape\leftmark}\fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0.5pt}}
+% chapitre sans numéro : titre ajouté à la table des matières et à l'en-tête
+\newcommand{\chapitreSN}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{}}
+
+\title{\titredoc}
+\author{\auteurA \and \auteurB}
+\date{\annee}
+
+\begin{document}
+\frontmatter
+
+% =========================== PAGE DE GARDE ===========================
+\begin{titlepage}
+\definecolor{encre}{HTML}{4A3420}
+\definecolor{dore}{HTML}{9C7A3C}
+\begin{tikzpicture}[remember picture,overlay]
+  \draw[encre,line width=2.4pt] ([shift={(1.0cm,1.0cm)}]current page.south west) rectangle ([shift={(-1.0cm,-1.0cm)}]current page.north east);
+  \draw[dore,line width=0.8pt] ([shift={(1.22cm,1.22cm)}]current page.south west) rectangle ([shift={(-1.22cm,-1.22cm)}]current page.north east);
+  \draw[encre,line width=0.4pt] ([shift={(1.36cm,1.36cm)}]current page.south west) rectangle ([shift={(-1.36cm,-1.36cm)}]current page.north east);
+  % ornements des quatre coins
+  \foreach \coin/\x/\y in {south west/1/1, south east/-1/1, north west/1/-1, north east/-1/-1}{
+    \begin{scope}[shift={(current page.\coin)},xscale=\x,yscale=\y]
+      \fill[white] (1.0,1.0) rectangle (2.05,2.05);
+      \draw[encre,line width=1.2pt] (1.0,2.05) -- (2.05,2.05) -- (2.05,1.0);
+      \draw[dore,line width=0.8pt] (1.22,1.83) -- (1.83,1.83) -- (1.83,1.22);
+      \fill[dore] (1.5,1.72) -- (1.72,1.5) -- (1.5,1.28) -- (1.28,1.5) -- cycle;
+    \end{scope}}
+\end{tikzpicture}
+\newcommand{\filet}{\par\vspace{4pt}{\color{dore}\rule[0.5ex]{3.5cm}{0.6pt}\ \raisebox{0.15ex}{$\diamond$}\ \rule[0.5ex]{3.5cm}{0.6pt}}\par\vspace{4pt}}%
+\centering\color{encre}\fontfamily{ppl}\selectfont
+\vspace*{0.1cm}
+\noindent\logo{\echelleUAE}{logo_uae.png}\hfill\logo{\echelleFSTHB}{logo_fsth_2.png}\hfill\logo{\echelleFSTH}{logo_fsth.png}
+
+\vspace{0.6cm}
+{\large\scshape Université Abdelmalek Essaâdi}\\[2pt]
+{\scshape Faculté des Sciences et Techniques d'Al Hoceima}
+\filet
+{\bfseries Master Sciences et Ingénierie de Données (SID)}\\[2pt]
+Module : Python pour les sciences de données
+
+\vfill
+{\large\scshape Mini-projet : CBIR e-commerce}\\[14pt]
+{\color{encre}\rule{\textwidth}{1.4pt}}\\[-8pt]
+{\color{dore}\rule{\textwidth}{0.5pt}}\\[10pt]
+{\LARGE\bfseries\titredoc\par}
+\vspace{10pt}
+{\color{dore}\rule{\textwidth}{0.5pt}}\\[-8pt]
+{\color{encre}\rule{\textwidth}{1.4pt}}
+\vfill
+\begin{minipage}[t]{0.45\textwidth}\centering
+  {\scshape\color{dore} Réalisé par}\\[5pt] \auteurB\\ \auteurA
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}\centering
+  {\scshape\color{dore} Encadré par}\\[5pt] \encadrant
+\end{minipage}
+
+\vspace{1.2cm}
+\filet
+{\scshape Année universitaire \annee}
+\vspace*{0.3cm}
+\end{titlepage}
+
+% =========================== RÉSUMÉ ==================================
+\chapitreSN{Résumé}
+Ce rapport présente \emph{Lookalike}, une application web de commerce électronique où l'utilisateur retrouve des produits en envoyant ou en photographiant un objet, éventuellement accompagné de quelques mots. Le système compare l'image reçue aux images d'un catalogue et renvoie les produits les plus ressemblants, classés du plus au moins similaire.
+
+Le catalogue est un sous-ensemble du jeu de données Amazon Berkeley Objects : 6\,888 produits répartis en 12 catégories, dont les prix et les stocks sont simulés. Chaque image est transformée en un vecteur de caractéristiques par un réseau pré-entraîné dont la couche de classification a été retirée. Nous comparons deux modèles, MobileNetV2 et DINOv2-Small, exportés au format ONNX afin que le serveur fonctionne sur CPU, sans PyTorch. Les vecteurs du catalogue sont calculés une seule fois ; à chaque recherche, seul le vecteur de la requête est calculé, puis comparé exactement aux vecteurs du catalogue par similarité cosinus avec FAISS. L'architecture sépare une interface React, une API FastAPI et un cœur de recherche indépendant du framework web.
+
+Sur des images propres du catalogue, DINOv2-Small retrouve la bonne catégorie dans 98,8\,\% des cas (MobileNetV2 : 97,2\,\%). Sur nos propres photos prises avec un téléphone, il place un produit de la bonne catégorie en première position pour 9 photos sur 11 (MobileNetV2 : 7 sur 11). Les échecs sont instructifs : un tapis vu d'en haut ressemble à un tableau, et un objet absent du catalogue reçoit tout de même des résultats. Nous discutons ces limites et les améliorations possibles.
+
+\textbf{Mots-clés :} recherche d'images par le contenu (CBIR), vecteur de caractéristiques, similarité cosinus, MobileNetV2, DINOv2, ONNX Runtime, FAISS, FastAPI, React.
+
+\chapitreSN{Abstract}
+This report presents \emph{Lookalike}, an e-commerce web application in which users find products by uploading or photographing an item, optionally with a short text. The system compares the query image with the catalog images and returns the most similar products, ranked from most to least similar.
+
+The catalog is a subset of the Amazon Berkeley Objects dataset: 6,888 products in 12 categories, with simulated prices and stock. Each image is converted into a feature vector by a pretrained network whose classification layer has been removed. We compare two models, MobileNetV2 and DINOv2-Small, exported to ONNX so that the server runs on a CPU without PyTorch. Catalog vectors are computed once; at search time only the query vector is computed and compared exactly with the catalog vectors using cosine similarity and FAISS. The architecture separates a React front-end, a FastAPI back-end and a retrieval core independent of the web framework.
+
+On clean catalog images, DINOv2-Small finds the right category in 98.8\% of the cases (MobileNetV2: 97.2\%). On our own phone photos, it returns a product of the right category at rank one for 9 photos out of 11 (MobileNetV2: 7 out of 11). The failures are informative: a rug seen from above looks like a wall painting, and an object absent from the catalog still receives results. We discuss these limits and possible improvements.
+
+\textbf{Keywords:} content-based image retrieval (CBIR), feature vector, cosine similarity, MobileNetV2, DINOv2, ONNX Runtime, FAISS, FastAPI, React.
+
+% =========================== TABLES ==================================
+\tableofcontents
+\clearpage
+\listoffigures
+\addcontentsline{toc}{chapter}{Liste des figures}
+\clearpage
+\listoftables
+\addcontentsline{toc}{chapter}{Liste des tableaux}
+\clearpage
+
+\chapitreSN{Liste des abréviations}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}lX@{}}
+\toprule
+ABO & Amazon Berkeley Objects (jeu de données utilisé pour le catalogue)\\
+API & \emph{Application Programming Interface}\\
+CBIR & \emph{Content-Based Image Retrieval} : recherche d'images par le contenu\\
+CNN & \emph{Convolutional Neural Network} : réseau de neurones convolutif\\
+CPU & \emph{Central Processing Unit} : processeur\\
+CRUD & \emph{Create, Read, Update, Delete}\\
+FAISS & \emph{Facebook AI Similarity Search} : bibliothèque de recherche de plus proches voisins\\
+JSON & \emph{JavaScript Object Notation}\\
+ONNX & \emph{Open Neural Network Exchange} : format d'échange de modèles\\
+P@K, R@K & \emph{Precision at K}, \emph{Recall at K} : précision et rappel sur les K premiers résultats\\
+REST & \emph{Representational State Transfer}\\
+ViT & \emph{Vision Transformer}\\
+\bottomrule
+\end{tabularx}
+
+\mainmatter
+
+% =========================== INTRODUCTION GÉNÉRALE ===================
+\chapitreSN{Introduction générale}
+Sur un site de vente en ligne, trouver le bon produit passe presque toujours par des mots : il faut connaître le nom de l'objet, sa marque ou ses caractéristiques. Or il arrive souvent que l'on ait sous les yeux un objet, une photo ou une capture d'écran, sans savoir comment le décrire. La recherche par image répond à ce besoin : l'utilisateur montre ce qu'il cherche, et le site propose des produits qui lui ressemblent.
+
+Ce rapport décrit \emph{Lookalike}, une application de commerce électronique à recherche visuelle, réalisée dans le cadre du mini-projet du module « Python pour les sciences de données ». L'utilisateur envoie une image depuis son ordinateur ou prend une photo avec son téléphone, peut ajouter quelques mots, et obtient une liste de produits classés par ressemblance. Le projet suit la démarche de la recherche d'images par le contenu (CBIR) : chaque image du catalogue est résumée par un vecteur de nombres, calculé à l'avance par un réseau de neurones pré-entraîné, et la requête est comparée à ces vecteurs.
+
+Nous avons voulu aller au-delà d'une solution minimale. Le catalogue provient d'un jeu de données moins courant (Amazon Berkeley Objects), nous comparons deux modèles de nature différente (un réseau convolutif léger et un modèle de type transformeur), le serveur fonctionne sur un processeur ordinaire grâce à ONNX Runtime, et l'évaluation porte à la fois sur des images propres du catalogue et sur des photos réelles prises avec un téléphone.
+
+Le travail a été réparti entre deux personnes. Le premier lot (\auteurA) couvre le moteur de recherche (prétraitement, extraction des vecteurs, recherche et classement), l'interface web, le guide d'installation, les photos de test et la démonstration. Le second lot (\auteurB) couvre les données et le catalogue, la base de données, l'API, l'évaluation et le plan de test.
+
+Ce rapport est organisé en six chapitres. Le chapitre~1 présente le contexte, le besoin et le périmètre. Le chapitre~2 décrit l'architecture et les choix technologiques. Le chapitre~3 explique le fonctionnement du moteur de recherche visuelle. Le chapitre~4 présente l'interface. Le chapitre~5 expose les tests et l'évaluation, y compris les cas où des objets de catégories différentes se ressemblent. Le chapitre~6 discute les limites et les perspectives. Une conclusion générale clôt le rapport.
+
+% =====================================================================
+\chapter{Contexte général et étude préalable}
+% =====================================================================
+\section{Introduction}
+Ce chapitre présente le contexte du projet, le besoin auquel il répond, le principe de la recherche d'images par le contenu et le périmètre que nous nous sommes fixé. Il décrit aussi la manière dont le travail a été organisé entre les deux membres de l'équipe.
+
+\section{Problématique et analyse du besoin}
+Dans une boutique en ligne classique, la recherche repose sur des mots-clés : il faut savoir nommer l'objet, et utiliser les mêmes mots que le catalogue. Cela devient difficile quand on voit un fauteuil chez un ami, une lampe dans un magasin ou un objet sur une capture d'écran sans connaître sa marque ni son style.
+
+Nous visons un utilisateur grand public, sans compte ni formation, dans trois situations : photographier un objet avec son téléphone, envoyer une image enregistrée sur son ordinateur, ou compléter cette image par quelques mots pour préciser la demande. Les besoins retenus, tirés de l'énoncé, sont résumés dans le tableau~\ref{tab:besoins}.
+
+\begin{table}[H]
+\centering\small
+\caption{Besoins fonctionnels et non fonctionnels.}
+\label{tab:besoins}
+\begin{tabularx}{\textwidth}{@{}p{3.4cm}X@{}}
+\toprule
+\textbf{Fonctionnels} & recherche par image, par texte, ou les deux ; résultats classés du plus au moins similaire ; message clair quand rien n'est pertinent ; suggestions de produits à l'accueil ; fiche produit.\\
+\textbf{Non fonctionnels} & réponse rapide sur un processeur ordinaire ; refus propre des fichiers invalides ou trop lourds ; affichage sur ordinateur, tablette et téléphone ; code modulaire et testé.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{La recherche d'images par le contenu}
+La recherche d'images par le contenu (en anglais \emph{Content-Based Image Retrieval}, CBIR) consiste à retrouver, dans une collection, les images qui ressemblent à une image requête, en s'appuyant sur le contenu visuel de l'image plutôt que sur des mots associés à elle \cite{datta2008}. Le principe général tient en trois étapes :
+\begin{enumerate}
+  \item \textbf{décrire} chaque image de la collection par un vecteur de nombres (sa \emph{signature}) ;
+  \item \textbf{décrire} de la même manière l'image requête ;
+  \item \textbf{comparer} la signature de la requête à toutes les autres, et renvoyer les images dont la signature est la plus proche.
+\end{enumerate}
+Les premiers systèmes utilisaient des descripteurs construits à la main (histogrammes de couleurs, textures, contours). Ils décrivent bien l'apparence, mais pas ce que représente l'objet : c'est le « fossé sémantique » entre ce que mesure l'ordinateur et ce que voit une personne. Les réseaux de neurones profonds pré-entraînés sur de très grandes collections d'images fournissent aujourd'hui des signatures beaucoup plus riches : la couche qui précède la décision finale du réseau résume la forme, la matière et le style de l'objet. C'est l'approche retenue ici.
+
+Plusieurs difficultés propres à notre cas d'usage seront rencontrées plus loin : une photo prise avec un téléphone n'a pas le fond blanc et la lumière régulière des photos de catalogue ; l'objet peut être cadré de travers ou partiellement visible ; et des objets de catégories différentes peuvent avoir la même forme ou la même texture.
+
+\section{Objectifs et périmètre}
+Le projet vise deux niveaux d'ambition, dans cet ordre. Le premier (version~1.0) satisfait toutes les exigences de l'énoncé : catalogue en base de données, page d'accueil avec suggestions aléatoires, import d'image avec contrôles, extraction de caractéristiques par un modèle pré-entraîné sans sa couche de classification, vecteurs du catalogue précalculés, classement par similarité, page de résultats, recherche texte seule et texte plus image, gestion des erreurs, tests et rapport. Le second niveau (version~2.0) traite la partie recherche comme un petit projet d'étude : comparaison de plusieurs modèles, évaluation chiffrée et mesures de performance.
+
+\begin{table}[H]
+\centering\small
+\caption{Périmètre retenu pour le projet.}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Inclus (obligatoire)} & catalogue de produits en base ; accueil avec suggestions ; import d'image (fichier ou caméra) avec aperçu ; validation côté serveur ; extraction de vecteurs ; recherche par similarité cosinus ; page de résultats ; texte seul et texte plus image ; robustesse ; tests ; rapport.\\
+\textbf{Inclus (optionnel)} & comparaison de deux modèles ; filtres (catégorie, prix, marque, stock) ; indicateur de similarité ; écrans d'administration ; mesure de latence et de mémoire.\\
+\textbf{Exclu} & comptes utilisateurs, panier, paiement ; entraînement d'un modèle à partir de zéro ; déploiement à grande échelle ; application mobile native.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Organisation du travail}
+\subsection{Répartition en deux lots}
+Le travail a été divisé en deux lots de taille comparable, chacun mêlant apprentissage automatique et ingénierie logicielle. Les deux membres doivent pouvoir expliquer l'ensemble du système.
+
+\begin{table}[H]
+\centering\small
+\caption{Répartition des tâches entre les deux lots.}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Lot A --- \auteurA} & A1 contrat de recherche et moteur factice ; A2 extraction des caractéristiques ; A3 moteur de recherche ; A4 mesure de performance sur CPU ; A5 interface web ; A6 guide d'installation ; A7 photos de test prises avec un téléphone ; A8 démonstration vidéo ; A9 sections du rapport.\\
+\textbf{Lot B --- \auteurB} & B1 contrats de base de données et d'API ; B2 données et catalogue ; B3 API FastAPI ; B4 évaluation ; B5 maquettes ; B6 plan de test ; B7 photos de test issues du web et jugements de pertinence ; B8 sections du rapport.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Méthode de travail}
+Nous avons adopté une démarche « contrats d'abord » : avant d'écrire le code, nous avons figé trois contrats (schéma de la base de données, description OpenAPI de l'API REST, format des fichiers de vecteurs et interface du moteur de recherche). Chacun pouvait ainsi avancer sans attendre l'autre, grâce à un moteur factice côté API et à une API réelle côté interface. Le code est géré avec Git : la branche principale est protégée, chaque tâche a sa branche, et chaque demande de fusion est relue par l'autre membre. Chacun tient un journal de bord daté qui sert de matière première à ce rapport.
+
+\section{Conclusion}
+Le projet répond à un besoin concret, la recherche d'un produit que l'on ne sait pas décrire, avec une méthode classique et éprouvée : comparer des signatures d'images. Le chapitre suivant présente l'architecture qui la met en œuvre.
+
+% =====================================================================
+\chapter{Conception et architecture du système}
+% =====================================================================
+\section{Introduction}
+Ce chapitre décrit l'architecture globale de \emph{Lookalike}, justifie les technologies choisies et présente les contrats qui relient les différentes parties. Il présente ensuite les données, la base de données, l'API REST et les maquettes.
+
+\section{Vue d'ensemble de l'architecture}
+\emph{Lookalike} est composée de trois couches (figure~\ref{fig:archi}). L'interface \textbf{React} s'exécute dans le navigateur. Elle communique en JSON avec une API \textbf{FastAPI} qui valide les requêtes, applique les filtres et lit la base de données. L'API ne contient aucune logique de recherche visuelle : elle appelle le \textbf{cœur de recherche} (dossier \code{core/}), un paquet Python indépendant de tout framework web, qui prétraite l'image, calcule son vecteur avec ONNX Runtime et interroge un index FAISS. Les données reposent sur une base SQLite (catalogue), des fichiers de vecteurs au format NumPy et les images du catalogue.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=3pt,align=center,minimum height=1.0cm,font=\small,fill=blue!6},
+  data/.style={draw,rounded corners=3pt,align=center,minimum height=1.0cm,font=\small,fill=orange!10},
+  arr/.style={-{Latex[length=2.2mm]},thick}]
+  \node[box,fill=green!8,minimum width=2.6cm]  (user)  at (1.4,0)   {Utilisateur\\navigateur};
+  \node[box,minimum width=2.9cm]               (front) at (5.0,0)   {Interface React\\Vite, Tailwind};
+  \node[box,minimum width=2.9cm]               (api)   at (8.9,0)   {API FastAPI\\validation, filtres};
+  \node[data,minimum width=2.4cm]              (db)    at (12.9,0)  {Base SQLite\\catalogue};
+  \node[box,text width=5.0cm]                  (core)  at (8.7,-2.6) {Cœur de recherche \code{core/}\\[-1pt]{\scriptsize prétraitement · ONNX Runtime · FAISS}};
+  \node[data,minimum width=2.4cm]              (img)   at (13.0,-2.6) {Images\\du catalogue};
+  \node[data,minimum width=4.4cm]              (vec)   at (8.7,-5.0) {Vecteurs \code{.npy} et modèles \code{.onnx}};
+  \draw[arr] (user) -- (front);
+  \draw[arr,<->] (front) -- node[above,font=\scriptsize]{JSON} (api);
+  \draw[arr,<->] (api) -- (db);
+  \draw[arr,<->] (api) -- (core);
+  \draw[arr,<->] (core) -- (vec);
+  \draw[arr] (api.south east) -- (img.north west);
+\end{tikzpicture}
+\caption{Architecture générale de \emph{Lookalike}.}
+\label{fig:archi}
+\end{figure}
+
+Cette séparation a trois avantages. Le cœur de recherche se teste seul, sans serveur. Le choix du framework web peut changer sans réécrire la recherche. Enfin, le serveur n'a besoin ni de PyTorch ni d'une carte graphique : les modèles sont exportés une fois au format ONNX, et seul le calcul des vecteurs du catalogue (fait une seule fois, hors ligne) utilise PyTorch.
+
+\paragraph{Déroulement d'une recherche.} (1)~L'utilisateur choisit une image dans le navigateur, qui la vérifie (type, taille). (2)~Elle est envoyée à l'API, qui la vérifie à nouveau et la décode réellement. (3)~Le cœur de recherche la prétraite et calcule son vecteur. (4)~L'index FAISS renvoie les produits les plus proches. (5)~L'API retrouve leurs informations dans la base et renvoie la liste ordonnée. (6)~L'interface affiche les cartes de produits avec une barre de similarité.
+
+\section{Choix technologiques}
+\begin{table}[H]
+\centering\small
+\caption{Technologies retenues et justification.}
+\label{tab:techno}
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+\textbf{Couche} & \textbf{Choix} & \textbf{Justification}\\
+\midrule
+Interface & React, Vite, Tailwind CSS & composants réutilisables ; développement rapide ; mise en page adaptative sans écrire beaucoup de CSS\\
+API & FastAPI (Python 3.11) & validation automatique des entrées ; documentation interactive générée ; même langage que le moteur\\
+Base de données & SQLite & aucun serveur à installer ; schéma compatible avec PostgreSQL\\
+Modèles & MobileNetV2, DINOv2-Small & un réseau convolutif léger (référence) et un transformeur plus récent, pour comparer\\
+Exécution & ONNX Runtime (CPU) & serveur léger, sans PyTorch ni GPU, empreinte mémoire mesurée : moins de 300~Mo (section~\ref{sec:perf})\\
+Recherche & FAISS (index exact) & recherche du plus proche voisin rapide ; exacte, donc sans approximation à justifier à ce volume\\
+Calcul des vecteurs & PyTorch sur Colab / Kaggle & utilisé une seule fois, hors ligne, puis les modèles sont exportés en ONNX\\
+Qualité & pytest, vitest, ruff, Git & tests automatiques des deux côtés ; relecture croisée des modifications\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Documentation : FastAPI \cite{fastapi}, ONNX Runtime \cite{onnxrt}, React, Vite et Tailwind \cite{react}. Le sujet mentionne Flask ou Django ; nous avons retenu FastAPI parce qu'il valide les données reçues à partir des annotations de type Python et génère automatiquement la documentation OpenAPI. Comme la recherche est isolée dans \code{core/}, changer de framework resterait peu coûteux.
+
+\section{Les données : le catalogue ABO}
+Le catalogue vient d'\emph{Amazon Berkeley Objects} (ABO) \cite{collins2022}, un jeu de données de fiches produits et d'images peu utilisé dans les projets de ce type. Il propose plusieurs vues d'un même produit, ce qui permet de tester si le moteur retrouve un produit à partir d'une autre photo. Il est diffusé sous licence CC BY 4.0, avec attribution à Amazon.com. Nous avons sélectionné un sous-ensemble, regroupé les types de produits en catégories, simulé les prix et les stocks, retiré le code HTML des descriptions et décodé les entités HTML des noms et des marques.
+
+Nous n'avons gardé que le marché \code{amazon.com} : l'identifiant d'un article y est unique, et les noms sont en anglais. Chaque produit retenu possède un nom anglais, une image principale et au moins une autre vue. Sur 8\,927 candidats, un plafond de 800 produits par catégorie donne \textbf{6\,888 produits} et 16\,780 images de 256~pixels (tableau~\ref{tab:categories}). Sans ce plafond, les chaussures auraient représenté 23\,\% du catalogue et faussé la précision.
+
+\begin{table}[H]
+\centering\small
+\caption{Nombre de produits par catégorie.}
+\label{tab:categories}
+\begin{tabular}{@{}lr@{\hspace{1.5cm}}lr@{}}
+\toprule
+\textbf{Catégorie} & \textbf{Produits} & \textbf{Catégorie} & \textbf{Produits}\\
+\midrule
+chaussures & 800 & décoration murale & 594\\
+chaises & 800 & tables & 537\\
+tapis & 800 & lits & 391\\
+bijoux & 797 & coussins & 275\\
+luminaires & 761 & beauté & 255\\
+canapés & 719 & électronique & 159\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+L'énoncé cite les jouets parmi les exemples de catégories. Nous ne l'avons pas retenue : \code{amazon.com} ne contient qu'une quinzaine d'articles proches du jouet, surtout des accessoires de jeux vidéo, et le meilleur autre marché (\code{amazon.in}, 50 articles) est composé à 85\,\% de coques de téléphone. De même, l'électronique se limite à des accessoires.
+
+Comme ABO ne fournit ni prix ni stock, ces deux champs sont \textbf{simulés} avec une graine fixe : prix tiré dans un intervalle propre à la catégorie, environ 15\,\% de produits en rupture. La construction du catalogue est faite par des scripts reproductibles, et le résultat est publié dans les GitHub Releases, hors du dépôt Git.
+
+\section{Base de données}
+Le catalogue est stocké dans une base SQLite à trois tables (figure~\ref{fig:er}), décrite par un contrat écrit avant le code. Le schéma évite les types propres à SQLite pour rester compatible avec PostgreSQL.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  table/.style={draw,rounded corners=2pt,fill=blue!5,font=\footnotesize\ttfamily,align=left,inner sep=6pt},
+  lien/.style={thick},card/.style={font=\scriptsize}]
+  \node[table] (c) at (0,0) {\textbf{categories}\\[2pt] id (PK)\\ slug (unique)\\ name\_en\\ name\_fr};
+  \node[table] (p) at (5.3,0) {\textbf{products}\\[2pt] id (PK, auto)\\ source\_id (unique)\\ name\\ category\_id (FK)\\ brand, description\\ price, currency\\ stock\_quantity\\ image\_path\\ created\_at, updated\_at};
+  \node[table] (i) at (10.8,0) {\textbf{product\_images}\\[2pt] id (PK)\\ product\_id (FK)\\ image\_path};
+  \draw[lien] (c.east) -- node[card,above,pos=0.15]{1} node[card,above,pos=0.85]{N} (p.west);
+  \draw[lien] (p.east) -- node[card,above,pos=0.15]{1} node[card,above,pos=0.85]{N} (i.west);
+\end{tikzpicture}
+\caption{Schéma entité--relation de la base de données.}
+\label{fig:er}
+\end{figure}
+
+Trois règles structurent ce schéma. D'abord, l'identifiant d'un produit \textbf{n'est jamais réutilisé} : c'est la clé qui relie la base aux vecteurs, et un identifiant recyclé pourrait associer l'ancien vecteur d'un produit supprimé à un nouveau produit. Ensuite, la disponibilité n'est pas stockée : elle se déduit du stock (\code{stock_quantity > 0}). Enfin, les chemins d'images sont relatifs, pour que le projet fonctionne sur n'importe quelle machine. Des index sur la catégorie, le prix et la marque accélèrent les filtres ; la table \code{product_images} conserve les vues supplémentaires utilisées par l'évaluation.
+
+\section{API REST}
+L'API est décrite par un fichier OpenAPI (\code{docs/openapi.yaml}) rédigé avant le code. Toutes les routes commencent par \code{/api/v1} (tableau~\ref{tab:routes}).
+
+\begin{table}[H]
+\centering\small
+\caption{Routes de l'API.}
+\label{tab:routes}
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+\textbf{Méthode} & \textbf{Route} & \textbf{Rôle}\\
+\midrule
+GET & \code{/health} & état du service et taille du catalogue\\
+GET & \code{/categories} & liste des catégories\\
+GET & \code{/products/suggestions} & produits aléatoires de plusieurs catégories\\
+GET & \code{/products} & liste paginée et filtrée\\
+GET & \code{/products/{id}} & fiche d'un produit\\
+GET & \code{/search/text} & recherche par mots-clés\\
+POST & \code{/search/image} & recherche par image, texte et filtres facultatifs\\
+POST & \code{/admin/products} & ajout d'un produit\\
+PUT, DELETE & \code{/admin/products/{id}} & modification et suppression\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+L'API ne fait jamais confiance au navigateur. Toute image reçue passe par trois contrôles : la taille (5~Mo au plus, erreur 413), le format reconnu à partir des premiers octets et non du nom du fichier (JPEG, PNG ou WebP, erreur 415), puis le décodage réel de l'image (erreur 422). Les erreurs ont toutes la même forme, avec un code stable (par exemple \code{invalid_file_type}, \code{file_too_large}, \code{invalid_image}, \code{catalog_empty}) et un message en français que l'interface affiche directement.
+
+Au démarrage, l'API vérifie que les identifiants des vecteurs correspondent à ceux de la base et refuse de démarrer sinon, pour éviter des résultats faux sans message d'erreur. La figure~\ref{fig:swagger} montre la documentation interactive générée par FastAPI.
+
+\begin{figure}[H]
+\centering
+\img[width=0.8\linewidth,height=0.42\textheight,keepaspectratio]{18_swagger.png}
+\caption{Documentation interactive de l'API.}
+\label{fig:swagger}
+\end{figure}
+
+\section{Contrats entre les deux lots}
+\subsection{Format des fichiers de vecteurs}
+Le lot « données » et le lot « moteur » se rencontrent dans un dossier de fichiers NumPy. Le fichier \code{ids.npy} contient les identifiants des produits (entiers 64 bits, uniques). Pour chaque modèle, un fichier \code{<modèle>.npy} contient une matrice de nombres à virgule flottante 32 bits : la ligne $i$ est le vecteur du produit d'identifiant \code{ids[i]}. Les vecteurs sont normalisés (norme euclidienne égale à~1). Cette règle simple d'alignement par ligne est vérifiée à chaque lecture et par un test qui recalcule cinq vecteurs à partir de leur image.
+
+\subsection{Interface du moteur de recherche}
+Le moteur expose quatre opérations : \code{search} (renvoie les identifiants et les scores, triés), \code{add\_or\_update} (calcule et enregistre le vecteur d'un produit dont l'image change), \code{remove} (supprime le vecteur d'un produit) et \code{size}. Le moteur ne renvoie que des couples (identifiant, score) : c'est l'API qui joint la base de données. Un \textbf{moteur factice} respectant la même interface et renvoyant des résultats plausibles a permis à l'API et à l'interface d'avancer avant que le vrai moteur n'existe (tâche A1).
+
+\section{Maquettes}
+Avant d'écrire l'interface, nous avons dessiné des maquettes en niveaux de gris des écrans principaux, sur ordinateur et sur téléphone : l'accueil et ses différents états (image choisie, chargement, erreurs), les résultats, le cas sans résultat pertinent, la fiche produit et l'administration. Chaque zone est annotée avec la route de l'API qu'elle appelle. La figure~\ref{fig:maquettes} montre deux de ces écrans.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}
+  \img[width=\linewidth]{19_wireframes.png}
+  \caption{Maquette de l'accueil.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}
+  \img[width=\linewidth]{19_wireframes_results.png}
+  \caption{Maquette des résultats.}
+\end{subfigure}
+\caption{Maquettes de référence (réalisées par \auteurB).}
+\label{fig:maquettes}
+\end{figure}
+
+\section{Conclusion}
+L'architecture sépare nettement l'interface, l'API et le moteur, et repose sur des contrats écrits qui ont permis le travail en parallèle. Le chapitre suivant détaille le moteur de recherche visuelle.
+
+% =====================================================================
+\chapter{Moteur de recherche visuelle (CBIR)}
+% =====================================================================
+\section{Introduction}
+Ce chapitre explique comment \emph{Lookalike} retrouve des produits à partir d'une image. Il commence par les notions à maîtriser (section~\ref{sec:cbir}), puis détaille le prétraitement, l'extraction des vecteurs, la recherche et le classement, la combinaison avec le texte et les performances mesurées sur processeur.
+
+% ---------------------------------------------------------------------
+\section{La recherche d'images par le contenu expliquée}\label{sec:cbir}
+\subsection{Classification d'images et recherche d'images similaires}
+Ces deux tâches utilisent souvent le même type de réseau de neurones, mais elles ne répondent pas à la même question (tableau~\ref{tab:classif}). Un classifieur répond à « \emph{qu'est-ce que c'est ?} » en choisissant une étiquette parmi une liste fermée de classes connues à l'avance. Un moteur de recherche d'images répond à « \emph{qu'est-ce qui lui ressemble ?} » en renvoyant une liste ordonnée d'éléments de la collection.
+
+\begin{table}[H]
+\centering\small
+\caption{Classification et recherche d'images similaires.}
+\label{tab:classif}
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+ & \textbf{Classification} & \textbf{Recherche par similarité (CBIR)}\\
+\midrule
+Question & Quelle est la classe de l'image ? & Quelles images ressemblent à celle-ci ?\\
+Sortie & une étiquette (ou des probabilités) & une liste classée de produits avec un score\\
+Ensemble de réponses & fermé : les classes de l'entraînement & ouvert : tout produit du catalogue\\
+Ajouter un produit & ré-entraîner si la classe est nouvelle & calculer un seul vecteur\\
+Utilisation du réseau & on utilise la dernière couche (décision) & on retire cette couche et on garde le vecteur qui la précède\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Le choix du CBIR est naturel pour un catalogue : les produits changent souvent, et l'on veut des produits « comme celui-ci », pas seulement une catégorie.
+
+\subsection{Le vecteur de caractéristiques}
+Un réseau de neurones pré-entraîné transforme une image en une suite de nombres. Pour un réseau de classification, la dernière couche transforme cette suite en probabilités sur les 1\,000 classes d'ImageNet \cite{deng2009}. Nous \textbf{retirons cette couche} et gardons la suite de nombres qui la précède : le \emph{vecteur de caractéristiques} (ou \emph{embedding}). Il vaut 1\,280 nombres pour MobileNetV2 et 384 pour DINOv2-Small. Ce vecteur résume ce que le réseau « voit » : formes, textures, couleurs, style. Deux images d'objets semblables donnent des vecteurs proches ; deux images d'objets différents donnent des vecteurs éloignés. Les modèles ont été entraînés sur de très grandes collections d'images, sans avoir été entraînés sur notre catalogue : c'est le principe du \emph{transfert} d'apprentissage.
+
+\subsection{La mesure de similarité : le cosinus}
+Pour comparer deux vecteurs $q$ (requête) et $p$ (produit), nous utilisons la \textbf{similarité cosinus}, c'est-à-dire le cosinus de l'angle entre eux :
+\begin{equation}
+  \operatorname{sim}(q,p) \;=\; \frac{q\cdot p}{\lVert q\rVert\,\lVert p\rVert}.
+\end{equation}
+Elle vaut~1 si les deux vecteurs pointent dans la même direction (images très semblables) et diminue quand ils s'écartent. Nous la préférons à la distance euclidienne pour trois raisons : elle compare la \emph{direction} des vecteurs et ignore leur longueur, qui dépend surtout du contraste de l'image ; elle est la mesure habituelle pour comparer des embeddings ; et, une fois tous les vecteurs normalisés à la longueur~1, elle devient un simple produit scalaire $q^{\top}p$, ce qui est exactement ce que calcule un index FAISS de type produit scalaire.
+
+\subsection{La méthode de classement}
+Le classement est un tri : on calcule la similarité entre la requête et chaque produit du catalogue, on trie du plus grand au plus petit score, et on garde les $K$ premiers (20 par défaut). Si le meilleur score est inférieur à un seuil, on affiche le message « aucun produit ne ressemble assez » plutôt qu'une liste peu pertinente (section~\ref{sec:seuil}).
+
+\subsection{Un exemple minuscule}
+Prenons des vecteurs normalisés à trois dimensions. La requête est $q=(0{,}6;\,0{,}8;\,0)$ et le catalogue contient $a=(0{,}8;\,0{,}6;\,0)$, $b=(0;\,0{,}6;\,0{,}8)$ et $c=(0;\,0;\,1)$. Les produits scalaires sont $q\cdot a=0{,}96$, $q\cdot b=0{,}48$ et $q\cdot c=0$. Le classement est donc $a$, puis $b$, puis $c$. Avec un seuil de $0{,}5$, seul $a$ serait proposé.
+
+% ---------------------------------------------------------------------
+\section{Prétraitement des images}
+Le catalogue et les requêtes passent par \textbf{exactement la même fonction} de prétraitement (fichier \code{core/preprocessing.py}). Sinon, les vecteurs du catalogue et ceux des requêtes ne vivraient pas dans le même espace et la comparaison n'aurait aucun sens. La fonction n'utilise que Pillow et NumPy, jamais PyTorch.
+
+\begin{table}[H]
+\centering\small
+\caption{Étapes du prétraitement.}
+\begin{tabularx}{\textwidth}{@{}p{1.8cm}p{5.6cm}X@{}}
+\toprule
+\textbf{Étape} & \textbf{Choix} & \textbf{Raison}\\
+\midrule
+Décodage & Pillow ; rotation EXIF appliquée ; transparence composée sur fond blanc & une photo de téléphone est souvent tournée par ses métadonnées ; les packshots ont un fond blanc\\
+Forme & ajout de bandes blanches pour obtenir un carré (sans rogner), puis redimensionnement en $224\times224$ (bicubique) & un canapé ou un tapis n'est pas carré ; un recadrage central couperait l'objet\\
+Valeurs & division par 255 puis normalisation avec la moyenne $(0{,}485;\,0{,}456;\,0{,}406)$ et l'écart-type $(0{,}229;\,0{,}224;\,0{,}225)$ ; canaux en premier & valeurs attendues par les deux modèles pré-entraînés\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Un fichier qui ne peut pas être décodé lève une erreur explicite : c'est la dernière ligne de défense après les contrôles de l'API.
+
+% ---------------------------------------------------------------------
+\section{Extraction des caractéristiques}
+\subsection{Les deux modèles comparés}
+\begin{table}[H]
+\centering\small
+\caption{Les deux extracteurs de caractéristiques.}
+\label{tab:modeles}
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+ & \textbf{MobileNetV2} & \textbf{DINOv2-Small}\\
+\midrule
+Famille & réseau convolutif léger \cite{sandler2018} & transformeur de vision \cite{dosovitskiy2021} (ViT-S/14) entraîné sans étiquettes \cite{oquab2023}\\
+Poids utilisés & torchvision, ImageNet (\code{IMAGENET1K_V2}) & Hugging Face, \code{facebook/dinov2-small}\\
+Vecteur retenu & moyenne globale des cartes de caractéristiques, couche de classification remplacée par l'identité : 1\,280 nombres & jeton global (\emph{CLS}) de la dernière couche, après la normalisation finale : 384 nombres\\
+Taille du fichier ONNX & 8,9~Mo & 88,4~Mo\\
+Rôle dans le projet & modèle de référence (celui que suggère l'énoncé) & modèle plus récent, réputé bon pour retrouver des objets semblables\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Chaîne de calcul : de PyTorch à ONNX}
+Le script \code{scripts/a2_extract.py}, exécuté depuis un notebook sur Google Colab (processeur seul, sans carte graphique), réalise pour chaque modèle les étapes suivantes : (1)~construction du modèle PyTorch sans sa couche de classification ; (2)~export au format ONNX avec taille de lot dynamique ; (3)~\textbf{vérification} que le modèle ONNX et le modèle PyTorch donnent les mêmes sorties (le script s'arrête si l'écart maximal dépasse $10^{-3}$) ; (4)~calcul des vecteurs de tous les produits avec \emph{ONNX Runtime}, c'est-à-dire par le même chemin de code que le serveur ; (5)~normalisation à la longueur~1 puis écriture de \code{ids.npy} et du fichier du modèle. Les fichiers \code{.onnx} sont conservés à côté des vecteurs : le serveur charge ainsi exactement le modèle qui a produit les vecteurs du catalogue.
+
+Chaque produit est représenté par \textbf{un seul vecteur}, celui de son image principale ; les vues supplémentaires servent de requêtes pour l'évaluation. Les vecteurs du catalogue complet occupent 35,3~Mo pour MobileNetV2 et 10,6~Mo pour DINOv2-Small. Un test automatique vérifie la conformité aux contrats (types, forme, normalisation, unicité des identifiants), la correspondance avec la base de données, et recalcule cinq vecteurs à partir de leur image pour confirmer l'alignement des lignes.
+
+% ---------------------------------------------------------------------
+\section{Recherche et classement}
+\subsection{Recherche exacte avec FAISS}
+Le moteur (\code{core/retrieval_engine.py}) charge au démarrage les vecteurs de chaque modèle disponible et construit un index FAISS de type \emph{IndexFlatIP}, qui calcule le produit scalaire avec tous les vecteurs : la recherche est \textbf{exacte}. À 6\,888 produits elle est instantanée, et l'on évite de devoir justifier une perte de précision due à une recherche approchée \cite{johnson2019}. En l'absence de FAISS, un calcul NumPy équivalent donne le même classement (cas testé). Le score est ramené dans l'intervalle $[0;1]$ et arrondi pour l'affichage. Pour combiner l'image avec un filtre sur du texte, le moteur accepte une liste d'identifiants candidats et classe uniquement ceux-ci.
+
+\subsection{Seuil « aucun résultat pertinent »}\label{sec:seuil}
+Si le meilleur score est inférieur à un seuil propre au modèle, le moteur renvoie une liste vide avec l'indicateur « aucun résultat pertinent ». Les seuils sont lus dans un fichier \code{thresholds.json} ; sans ce fichier ils valent~0 (règle désactivée), ce qui évite d'inventer une valeur non calibrée. Les valeurs actuellement retenues sont $0{,}46$ pour MobileNetV2 et $0{,}31$ pour DINOv2-Small. Elles ont été choisies par l'évaluation de façon prudente, parce que le score du premier résultat \emph{ne sépare pas bien} les photos du catalogue de celles d'objets absents (section~\ref{sec:seuilres}).
+
+\subsection{Mise à jour du catalogue}\label{sec:miseajour}
+Quand une image de produit change (écran d'administration), \code{add\_or\_update} calcule le vecteur avec \emph{tous} les modèles chargés, puis remplace ou ajoute la ligne, reconstruit l'index et réécrit les fichiers ; \code{remove} supprime la ligne. Un verrou protège ces opérations contre les accès simultanés. Les deux fonctions sont couvertes par des tests (ajout, mise à jour, suppression, persistance après rechargement).
+
+\subsection{Tests du moteur}
+Huit tests automatiques utilisent des vecteurs synthétiques et un extracteur factice, sans fichier de modèle ni catalogue : une correspondance exacte est classée première avec un score de~1 ; le classement est décroissant ; les candidats restreignent bien les résultats ; le seuil produit le message attendu ; les erreurs (modèle inconnu, fichier illisible) sont levées ; l'ajout, la mise à jour et la suppression persistent ; le repli NumPy donne le même ordre ; et un petit modèle ONNX réel vérifie le chemin ONNX Runtime.
+
+% ---------------------------------------------------------------------
+\section{Combinaison du texte et de l'image}
+\subsection{Choix retenu}
+L'énoncé demande que le texte puisse être utilisé seul et en combinaison avec l'image. Notre règle pour la version~1 est la suivante :
+\begin{itemize}
+  \item \textbf{texte seul} : recherche par mots-clés (sans tenir compte de la casse) dans le nom, la marque et la description, avec filtre de catégorie facultatif ; le résultat n'a pas de score visuel ;
+  \item \textbf{image seule} : classement par similarité sur tout le catalogue ;
+  \item \textbf{texte et image} : le texte \emph{filtre} d'abord les produits candidats, puis la similarité visuelle \emph{classe} les candidats.
+\end{itemize}
+
+\subsection{Justification et limites}
+Cette règle est simple à comprendre et à expliquer, exacte, et ne nécessite aucun modèle supplémentaire. Elle a une limite : si aucun produit ne contient les mots saisis, la liste est vide même si l'image ressemble à des produits (figure~\ref{fig:norelevant}, section~\ref{sec:resultats-ui}). Une alternative, mentionnée dans les perspectives, consiste à utiliser un modèle comme CLIP dont les encodeurs d'image et de texte partagent un même espace \cite{radford2021} : le texte et l'image seraient alors combinés dans un seul vecteur de requête.
+
+La figure~\ref{fig:texte} montre ces deux usages.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}
+  \img[width=\linewidth]{09_text_only.png}
+  \caption{Texte seul.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}
+  \img[width=\linewidth]{10_text_plus_image.png}
+  \caption{Texte (« lamp ») plus image.}
+\end{subfigure}
+\caption{Recherche par texte seul et par texte combiné à une image.}
+\label{fig:texte}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{Performances de service sur processeur}\label{sec:perf}
+La tâche A4 mesure la mémoire et la latence du moteur réel en conditions de service. Le script \code{scripts/a4\_serving\_check.py} charge le moteur, puis lance 50 recherches par modèle avec des images supplémentaires de produits, lues comme des fichiers envoyés par un utilisateur. La durée mesurée est celle de la recherche entière : décodage, prétraitement, inférence ONNX et classement.
+
+\begin{table}[H]
+\centering\small
+\caption{Latence et mémoire du moteur (ordinateur Windows, 4 processeurs logiques, 17,1~Go de mémoire ; 6\,888 produits ; 50 requêtes par modèle).}
+\label{tab:perf}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Modèle} & \textbf{Mémoire (Mo)} & \textbf{p50 (ms)} & \textbf{p95 (ms)} & \textbf{max (ms)}\\
+\midrule
+MobileNetV2 & 189 & 21 & 28 & 93\\
+DINOv2-Small & 294 & 215 & 433 & 578\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La mémoire est mesurée après la première requête. Le chargement du moteur (vecteurs et index) prend 0,30~s, et la mémoire du processus ne dépasse pas \textbf{299~Mo}. Les deux modèles répondent en moins d'une seconde au 95\textsuperscript{e} centile ; DINOv2-Small est environ dix fois plus lent que MobileNetV2 mais reste confortable pour une recherche interactive. \textbf{Décision :} ONNX Runtime en précision 32 bits est conservé, sans quantification en entiers 8 bits. Précision : cette mesure a été faite sur un ordinateur plus puissant que la cible de 4~Go de mémoire ; en revanche l'empreinte mémoire du processus (299~Mo) est très inférieure à cette cible.
+
+\section{Conclusion}
+Le moteur repose sur une chaîne simple et vérifiable : un prétraitement unique, un vecteur par produit calculé hors ligne, une recherche exacte par produit scalaire, et un seuil facultatif. Les performances sont compatibles avec un serveur modeste. Le chapitre suivant présente l'interface qui l'utilise.
+
+% =====================================================================
+\chapter{Interface utilisateur}
+% =====================================================================
+\section{Introduction}
+L'interface permet de chercher par image, par texte ou par les deux, de parcourir les résultats et de consulter un produit. Elle est conçue pour fonctionner sur ordinateur, tablette et téléphone, et pour guider l'utilisateur en cas d'erreur. Ce chapitre présente ses choix de conception, ses écrans et ses vérifications.
+
+\section{Choix de conception}
+\subsection{Technologies}
+L'interface est une application monopage écrite avec React~18, construite avec Vite et mise en forme avec Tailwind~CSS. La navigation entre les pages utilise React Router. Pendant le développement, le serveur Vite redirige les chemins \code{/api} et \code{/images} vers l'API : le navigateur ne parle qu'à un seul serveur et aucune configuration CORS n'est nécessaire. Tous les textes affichés sont rassemblés dans un seul fichier de traduction ; l'interface est en français.
+
+\subsection{Charte graphique}
+La palette suit la règle « 60--30--10 » : une couleur dominante pour le fond, une couleur secondaire pour la structure, et une couleur d'accent réservée aux actions importantes.
+
+\begin{table}[H]
+\centering\small
+\caption{Palette de l'interface.}
+\begin{tabular}{@{}llp{7.5cm}@{}}
+\toprule
+\textbf{Couleur} & \textbf{Part} & \textbf{Usage}\\
+\midrule
+Lin (\textit{linen}), environ \#EFE9DF & 60\,\% & fond des pages et des cartes\\
+Bleu nuit (\textit{navy}), environ \#14213D & 30\,\% & en-tête, pied de page, textes, boutons secondaires\\
+Ambre (\textit{amber}), \#FFB020 & 10\,\% & bouton « Rechercher », barre de similarité, accents\\
+Rouge discret, \#B3261E & --- & messages d'erreur uniquement\\
+\bottomrule
+\end{tabular}
+\end{table}
+Le contraste entre le bleu nuit et le lin garantit une lecture confortable, et l'ambre attire naturellement l'œil vers le bouton principal.
+
+\section{Parcours de l'utilisateur}
+\subsection{Page d'accueil}
+La page d'accueil (figure~\ref{fig:accueil}) contient un champ de texte facultatif, une zone d'import d'image et une grille de produits suggérés. La zone d'import offre deux boutons : « Choisir un fichier » et « Prendre une photo » (ce dernier ouvre l'appareil photo des téléphones), ainsi que le glisser-déposer. Une fois l'image choisie, un aperçu s'affiche avec les boutons « Remplacer » et « Annuler ». Le bouton « Rechercher » n'est activé que si l'on a une image valide ou un texte non vide, et il affiche « Recherche en cours… » pendant l'appel. Les suggestions viennent de plusieurs catégories et changent à chaque visite.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}
+  \img[width=\linewidth]{01_home_desktop.png}
+  \caption{Accueil, avant le choix d'une image.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}
+  \img[width=\linewidth]{02_home_preview.png}
+  \caption{Image choisie, aperçu et bouton activé.}
+\end{subfigure}
+\caption{Page d'accueil.}
+\label{fig:accueil}
+\end{figure}
+
+\subsection{Page de résultats}\label{sec:resultats-ui}
+Les produits sont affichés du plus au moins ressemblant. Chaque carte montre l'image, le nom, la catégorie, le prix, une mention « Rupture de stock » le cas échéant, et une \textbf{barre de similarité} avec un pourcentage ; une infobulle explique que ce score est un cosinus compris entre 0 et~1. À gauche, un panneau de filtres permet de restreindre par catégorie, prix, marque (nom exact) et disponibilité, et de choisir le modèle (MobileNetV2 ou DINOv2-Small). Les figures~\ref{fig:modeles} et~\ref{fig:filtres} montrent la même requête avec les deux modèles, puis avec des filtres.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.86\textwidth}
+  \img[width=\linewidth]{06_results_mobilenet.png}
+  \caption{MobileNetV2.}
+\end{subfigure}
+\vspace{6pt}
+
+\begin{subfigure}{0.86\textwidth}
+  \img[width=\linewidth]{07_results_dinov2.png}
+  \caption{DINOv2-Small.}
+\end{subfigure}
+\caption{Résultats d'une même requête avec les deux modèles.}
+\label{fig:modeles}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\img[width=0.82\linewidth]{08_filters.png}
+\caption{Résultats après application de filtres (catégorie, prix, disponibilité).}
+\label{fig:filtres}
+\end{figure}
+
+\subsection{Fiche produit}
+La fiche (figure~\ref{fig:produit}) présente l'image, le nom, la marque, la catégorie, le prix, la disponibilité et la description. Le bouton « Trouver des produits similaires » utilise l'image du produit comme image requête ; une section « Produits similaires » liste d'autres produits de la même catégorie.
+
+\begin{figure}[H]
+\centering
+\img[width=0.82\linewidth]{12_product_page.png}
+\caption{Fiche d'un produit.}
+\label{fig:produit}
+\end{figure}
+
+\section{Validation et gestion des erreurs}
+Le navigateur ne doit jamais être la seule défense : l'interface vérifie le fichier avant l'envoi pour répondre tout de suite, et le serveur le vérifie à nouveau. Côté interface, le type doit être JPEG, PNG ou WebP et la taille ne doit pas dépasser 5~Mo ; un fichier refusé n'est pas accepté dans la zone d'aperçu, et le bouton reste désactivé. Côté serveur, l'API contrôle le type, la taille et le décodage réel de l'image, puis renvoie un message d'erreur lisible que l'interface affiche tel quel. Les autres cas sont traités : une panne de réseau affiche « Connexion impossible » avec un bouton « Réessayer » ; un catalogue vide ou une liste de suggestions indisponible donne un message ; un produit inconnu affiche « Produit introuvable ».
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}
+  \img[width=\linewidth]{03_error_type.png}
+  \caption{Type de fichier non pris en charge.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}
+  \img[width=\linewidth]{04_error_size.png}
+  \caption{Image trop lourde (plus de 5~Mo).}
+\end{subfigure}
+\vspace{4pt}
+
+\begin{subfigure}{0.49\textwidth}
+  \img[width=\linewidth]{05_error_server.png}
+  \caption{Fichier illisible, refusé par le serveur.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}
+  \img[width=\linewidth]{11_no_relevant.png}
+  \caption{Aucun résultat (texte et image sans candidat).}
+  \label{fig:norelevant}
+\end{subfigure}
+\caption{Messages d'erreur et cas sans résultat.}
+\label{fig:erreurs}
+\end{figure}
+
+\section{Adaptation aux différents écrans}
+La mise en page utilise des grilles Tailwind qui passent de deux colonnes sur téléphone à quatre sur grand écran, et le panneau de filtres se replie sur les petits écrans. La figure~\ref{fig:responsive} montre la page de résultats sur ordinateur, tablette et téléphone.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.56\textwidth}
+  \img[width=\linewidth]{13_responsive_desktop.png}
+  \caption{Ordinateur.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.20\textwidth}
+  \img[width=\linewidth]{13_responsive_tablet.png}
+  \caption{Tablette.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.20\textwidth}
+  \img[width=\linewidth]{13_responsive_phone.png}
+  \caption{Téléphone.}
+\end{subfigure}
+\caption{Page de résultats selon la taille d'écran.}
+\label{fig:responsive}
+\end{figure}
+L'interface a aussi été essayée sur un téléphone réel (figure~\ref{fig:realphone}).
+
+\begin{figure}[H]
+\centering
+\img[height=0.45\textheight]{14_real_phone.jpg}
+\caption{L'interface ouverte sur un téléphone réel, connecté au même réseau Wi-Fi que l'ordinateur.}
+\label{fig:realphone}
+\end{figure}
+
+
+\section{Respect des maquettes}
+Les maquettes dessinées avant l'implémentation (tâche B5) ont servi de référence (figure~\ref{fig:maquettes}) : on retrouve dans l'interface finale les mêmes blocs (champ de texte, zone d'image avec aperçu, suggestions, filtres à gauche, barre de similarité, fiche produit). Les écarts sont mineurs : la marque est un champ de texte exact, faute de route renvoyant la liste des marques.
+
+
+
+\section{Fonctions optionnelles}
+\textbf{Filtres} (catégorie, prix, marque, stock) et \textbf{indicateur de similarité} sont décrits plus haut. Un \textbf{écran d'administration} (page \code{/admin}) permet, avec un jeton, de lister, ajouter, modifier et supprimer des produits ; il suit la description de l'API. Les routes d'administration de l'API sont disponibles : l'écran permet d'ajouter, de modifier et de supprimer des produits, et les vecteurs sont recalculés à chaque changement d'image grâce aux fonctions du moteur (section~\ref{sec:miseajour}).
+
+Côté API, ces routes sont protégées par un jeton partagé envoyé dans l'en-tête \code{X-Admin-Token} ; sans jeton configuré, elles sont désactivées. La mise à jour des vecteurs se fait dans la même transaction que la base : si le moteur échoue, la modification est annulée. Les images ajoutées sont enregistrées sous un nom aléatoire, et seules celles-ci sont supprimées avec leur produit, car plusieurs produits du jeu de données peuvent partager une image.
+
+\IfFileExists{figures/21_admin.png}{%
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth,height=0.42\textheight,keepaspectratio]{21_admin.png}
+\caption{Écran d'administration.}
+\end{figure}}{}
+
+\section{Tests de l'interface}
+Treize tests automatiques (Vitest) simulent l'API et vérifient : la validation des fichiers (formats acceptés, rejet d'un format inconnu, d'un fichier trop lourd ou vide) ; l'activation du bouton « Rechercher » uniquement pour une entrée valide ; l'aperçu, l'annulation et l'envoi de l'image ; l'affichage du message de l'API et du bouton « Réessayer » en cas de panne réseau ; la recherche par texte seul ; le message « aucun résultat » ; le renvoi de la requête avec les filtres et le modèle choisis ; la redirection vers l'accueil sans recherche préalable ; et la fiche produit, y compris le produit introuvable. La figure~\ref{fig:tests} montre l'exécution des tests de l'interface et du moteur.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}
+  \img[width=\linewidth]{20_tests_pytest.png}
+  \caption{Tests Python (\code{pytest}).}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}
+  \img[width=\linewidth]{20_tests_npm.png}
+  \caption{Tests de l'interface (\code{npm test}).}
+\end{subfigure}
+\caption{Exécution des tests automatiques.}
+\label{fig:tests}
+\end{figure}
+
+\section{Installation et utilisation}
+La tâche A6 fournit un guide d'installation dans le fichier \code{README.md}, à suivre sans autre aide. Un script, \code{scripts/fetch\_data.py}, télécharge en une commande le catalogue complet et les vecteurs depuis les publications GitHub. Le guide décrit : les prérequis (Python 3.11, Node.js 18 ou plus) ; l'installation des dépendances ; le téléchargement des données ; la configuration (fichier \code{.env}) ; le lancement de l'API et de l'interface dans deux terminaux ; l'essai depuis un téléphone sur le même réseau ; les tests ; et une table de dépannage. L'annexe~\ref{ann:install} en reprend les étapes principales. Le guide a été suivi pas à pas sur une copie vierge du projet, jusqu'aux tests et à la compilation de l'interface.
+
+\section{Conclusion}
+L'interface est complète pour le périmètre obligatoire et pour la plupart des fonctions optionnelles ; elle est testée automatiquement et contrôle les entrées avant et après l'envoi. Elle donne accès aux résultats du moteur, dont le chapitre suivant évalue la qualité.
+
+% =====================================================================
+\chapter{Tests et évaluation}
+% =====================================================================
+\section{Introduction}
+Ce chapitre répond à trois questions : le moteur retrouve-t-il la bonne catégorie ? Quel modèle est le meilleur ? Que se passe-t-il avec de vraies photos, et avec des objets qui ne sont pas dans le catalogue ? Les chiffres du protocole d'évaluation sur le catalogue proviennent de la tâche B4 (dépôt : \code{docs/RESULTS.md}) ; les photos de téléphone sont celles de la tâche A7. Le catalogue est un sous-ensemble du jeu de données Amazon Berkeley Objects \cite{collins2022}.
+
+\section{Jeu de photos prises avec un téléphone}
+Les images du catalogue sont propres : fond blanc, bonne lumière, objet centré. Un utilisateur enverra plutôt une photo de téléphone, avec un fond quelconque, une lumière variable et un cadrage approximatif. Pour mesurer cet écart, nous avons pris \textbf{18 photos} avec le téléphone de l'un de nous (sans filtre, avec un objet principal par photo). Elles sont nommées \code{<category>-<n>-phone}, redimensionnées à 512 pixels, et leurs métadonnées (position, appareil) sont supprimées avant publication. Aucune photo ne montre de personne, d'écran ou de document.
+
+Onze photos montrent un objet appartenant à une catégorie du catalogue (neuf catégories : beauté, lit, chaise, électronique, lampe, coussin, tapis, chaussures, table). Sept photos montrent volontairement un objet \textbf{absent} du catalogue (ventilateur, clavier, souris, bain de bouche, coupe-pizza, trottinette, montre) : elles servent à tester la règle « aucun résultat » et à observer avec quelles catégories ces objets sont confondus. Une seconde moitié du jeu de test, composée de 15 photos de produits récupérées sur le web, a été préparée par Oussama (B7). Les catégories canapé et décoration murale ne sont couvertes par aucune des deux moitiés.
+
+\begin{table}[H]
+\centering\small
+\caption{Composition du jeu de photos de téléphone (lot A).}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Catégorie du catalogue} & \textbf{Photos}\\
+\midrule
+chaise & 2\\
+coussin & 2\\
+lit, beauté, électronique, lampe, tapis, chaussures, table & 1 chacune\\
+\midrule
+\emph{Sous-total dans le catalogue} & 11\\
+\emph{Objets hors catalogue} & 7\\
+\textbf{Total} & \textbf{18}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Protocole d'évaluation détaillé}
+L'évaluation sur le catalogue (\code{eval/run_eval.py}) utilise 600 requêtes par tâche, tirées avec la graine 42, et le seuil est désactivé pour juger le classement brut.
+\begin{itemize}
+  \item \textbf{Précision de catégorie} : la requête est l'image principale d'un produit ; ce produit est retiré des candidats, et un résultat est pertinent s'il est de la même catégorie.
+  \item \textbf{Même produit} : la requête est une autre vue d'un produit ; le seul résultat pertinent est ce produit (R@K et MRR@10).
+\end{itemize}
+Certaines variantes d'un produit (tailles différentes) partagent exactement la même image principale. Elles comptent comme un seul article, sinon le moteur serait pénalisé pour avoir choisi l'une plutôt que l'autre.
+
+\section{Comparaison des deux modèles}
+\subsection{Images du catalogue}
+Le protocole (600 requêtes par tâche, graine fixée) utilise l'image principale d'un produit comme requête ; est pertinent un produit de la même catégorie (précision de catégorie). DINOv2-Small est meilleur que MobileNetV2 sur toutes les mesures (tableau~\ref{tab:catalogue}). Ces valeurs sont optimistes : les requêtes sont des images propres du catalogue, et celui-ci contient de nombreuses variantes presque identiques d'un même produit.
+
+\begin{table}[H]
+\centering\small
+\caption{Résultats sur des requêtes issues du catalogue (source : B4).}
+\label{tab:catalogue}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Modèle} & \textbf{P@1} & \textbf{P@5} & \textbf{P@10} & \textbf{R@1} & \textbf{R@5} & \textbf{R@10} & \textbf{MRR@10}\\
+\midrule
+MobileNetV2 & 0,972 & 0,948 & 0,933 & 0,240 & 0,318 & 0,345 & 0,274\\
+DINOv2-Small & 0,988 & 0,978 & 0,969 & 0,267 & 0,377 & 0,413 & 0,314\\
+\bottomrule
+\end{tabular}
+\end{table}
+La précision (P@$K$) est la part de résultats de la bonne catégorie parmi les $K$ premiers. Le rappel (R@$K$) correspond à la tâche plus difficile « retrouver le même produit à partir d'une autre vue » : les valeurs sont nettement plus basses, ce qui indique que retrouver \emph{exactement} le même produit est beaucoup plus difficile que retrouver sa catégorie. Les causes n'ont pas été analysées à ce stade.
+
+Le tableau~\ref{tab:parcat} détaille la précision par catégorie. Les catégories les plus faibles avec MobileNetV2 sont les chaises et l'électronique ; DINOv2-Small corrige l'essentiel de cet écart.
+
+\begin{table}[H]
+\centering\small
+\caption{Précision P@10 par catégorie sur le catalogue.}
+\label{tab:parcat}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Catégorie} & \textbf{MobileNetV2} & \textbf{DINOv2-Small}\\
+\midrule
+chaussures & 0,999 & 1,000\\
+bijoux & 0,997 & 1,000\\
+tapis & 0,987 & 0,992\\
+beauté & 0,942 & 0,989\\
+coussins & 0,938 & 0,972\\
+lits & 0,927 & 0,963\\
+luminaires & 0,923 & 0,978\\
+décoration murale & 0,918 & 0,929\\
+canapés & 0,915 & 0,939\\
+tables & 0,910 & 0,939\\
+électronique & 0,843 & 0,986\\
+chaises & 0,830 & 0,944\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Photos réelles}
+Sur les 26 photos du jeu de test montrant un objet présent au catalogue (11 de téléphone et 15 du web), nous comptons les cas où le premier résultat est de la bonne catégorie (tableau~\ref{tab:photos}). Pour avoir une mesure qui ne se limite pas à la catégorie, Oussama a aussi jugé à la main la pertinence des cinq premiers résultats (B7) : est pertinent un objet du même type, visuellement proche par la forme, la couleur ou le style. Les résultats des deux modèles étaient mélangés et sans nom de modèle.
+
+\begin{table}[H]
+\centering\small
+\caption{Photos réelles. « tél. » : 11 photos de téléphone ; « web » : 15 photos du web ; « jugée » : jugements humains sur les photos de téléphone, « Succès@5 » : au moins un résultat pertinent parmi les cinq premiers (sources : B4, B7).}
+\label{tab:photos}
+\begin{tabularx}{\textwidth}{@{}lYYYYY@{}}
+\toprule
+\textbf{Modèle} & \textbf{Top-1 tél.} & \textbf{Top-1 web} & \textbf{P@1 jugée} & \textbf{P@5 jugée} & \textbf{Succès@5}\\
+\midrule
+MobileNetV2 & 7/11 & 10/15 & 0,455 & 0,382 & 0,636\\
+DINOv2-Small & 9/11 & 11/15 & 0,727 & 0,764 & 0,818\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Sur l'ensemble des 26 photos, les jugements humains donnent une P@5 de 0,454 pour MobileNetV2 et de 0,700 pour DINOv2-Small.
+
+\subsection{Discussion}
+DINOv2-Small est meilleur dans toutes les comparaisons : sur le catalogue, sur les photos de téléphone et dans les jugements humains. Le prix à payer est une latence dix fois plus élevée (215~ms contre 21~ms en médiane, tableau~\ref{tab:perf}) et un fichier de modèle dix fois plus gros. Ces coûts restent compatibles avec une recherche interactive sur un processeur ordinaire. Au vu de ces résultats, nous recommandons DINOv2-Small ; MobileNetV2 reste disponible comme référence et comme choix léger. Le modèle par défaut de l'interface reste néanmoins MobileNetV2, pour sa rapidité ; l'utilisateur peut choisir DINOv2-Small dans les filtres quand il privilégie la pertinence. Il faut toutefois rester prudent : avec 11 ou 26 photos, une seule photo change la proportion de 4 à 9 points, et les jugements ont été faits par une seule personne.
+
+\section{Résultats sur nos photos de téléphone}
+\subsection{Cas réussis}
+Pour un coussin, une lampe, des chaussures, une table, un produit électronique ou un produit de beauté, le premier résultat est de la bonne catégorie, même avec un fond et une lumière quelconques (figure~\ref{fig:succes}).
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}
+  \img[width=\linewidth]{15_phone_success_lamp.png}
+  \caption{Lampe.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}
+  \img[width=\linewidth]{15_phone_success_pillow.png}
+  \caption{Coussin.}
+\end{subfigure}
+\caption{Photos de téléphone : recherches réussies.}
+\label{fig:succes}
+\end{figure}
+
+\subsection{Cas ratés}
+Deux photos sont mal classées par les deux modèles : un tapis photographié d'en haut (les résultats sont des coussins, des tableaux et des tapis) et deux chaises sur un parquet (les résultats sont des tapis). MobileNetV2 se trompe en plus sur deux autres photos : une chaise sombre en faible lumière (les résultats sont des sandales et des tableaux) et un lit (les résultats sont des fauteuils d'angle et des tapis). Dans le catalogue, les photos de tapis sont mises en scène avec une chaise sur un parquet  ; le moteur semble donc comparer \emph{la scène} autant que l'objet. Cette explication vient de l'observation des résultats ; elle n'a pas été testée par une expérience dédiée (figure~\ref{fig:echecs}).
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}
+  \img[width=\linewidth]{16_phone_fail_rug.png}
+  \caption{Tapis vu d'en haut.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}
+  \img[width=\linewidth]{16_phone_fail_chair.png}
+  \caption{Chaises sur un parquet.}
+\end{subfigure}
+\caption{Photos de téléphone : recherches ratées.}
+\label{fig:echecs}
+\end{figure}
+
+Les figures~\ref{fig:fail-mob} et~\ref{fig:fail-dino} rassemblent les photos de téléphone mal classées : la première image de chaque ligne est la requête, suivie des trois premiers résultats.
+
+\begin{figure}[H]
+\centering
+\img[width=0.8\linewidth,height=0.55\textheight,keepaspectratio]{failures_mobilenet_v2.jpg}
+\caption{Échecs de MobileNetV2 sur les photos de téléphone.}
+\label{fig:fail-mob}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\img[width=0.8\linewidth,height=0.35\textheight,keepaspectratio]{failures_dinov2_small.jpg}
+\caption{Échecs de DINOv2-Small sur les photos de téléphone.}
+\label{fig:fail-dino}
+\end{figure}
+
+\subsection{Objets absents du catalogue}
+Pour un objet que le catalogue ne contient pas, le moteur renvoie malgré tout les produits les plus proches. Parfois c'est utile : la photo du ventilateur donne en première position un ventilateur de bureau, classé dans la catégorie « luminaires » du catalogue. Parfois c'est sans rapport (figure~\ref{fig:horscat} et tableau~\ref{tab:horscat}).
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}
+  \img[width=\linewidth]{17_phone_fan.png}
+  \caption{Ventilateur.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}
+  \img[width=\linewidth]{17_phone_mouse.png}
+  \caption{Souris d'ordinateur.}
+\end{subfigure}
+\caption{Photos d'objets absents du catalogue.}
+\label{fig:horscat}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Premier résultat pour les sept photos hors catalogue (DINOv2-Small).}
+\label{tab:horscat}
+\begin{tabular}{@{}llr@{}}
+\toprule
+\textbf{Objet photographié} & \textbf{Catégorie du premier résultat} & \textbf{Score}\\
+\midrule
+ventilateur & luminaires & 0,59\\
+bain de bouche & beauté & 0,62\\
+trottinette & luminaires & 0,51\\
+clavier & décoration murale & 0,45\\
+souris & luminaires & 0,43\\
+coupe-pizza & beauté & 0,39\\
+montre & bijoux & 0,36\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Objets de catégories différentes qui se ressemblent}
+Le moteur compare des apparences, pas des catégories : il confond donc les objets qui ont la même forme, la même texture ou la même mise en scène. Le tableau~\ref{tab:lookalike} résume les cas observés.
+
+\begin{table}[H]
+\centering\small
+\caption{Confusions observées entre catégories.}
+\label{tab:lookalike}
+\begin{tabularx}{\textwidth}{@{}p{3.1cm}p{3.1cm}X@{}}
+\toprule
+\textbf{Requête} & \textbf{Confondu avec} & \textbf{Explication probable}\\
+\midrule
+chaise et canapé (images du catalogue) & confondus entre eux & formes voisines (assise, dossier) ; 13 cas sur 600 pour MobileNetV2, 4 pour DINOv2-Small\\
+tapis vu d'en haut & tableaux, coussins & rectangles plats et décorés : motifs et textures semblables\\
+chaises sur parquet & tapis & la scène (parquet, éclairage) ressemble aux photos de tapis du catalogue\\
+chaise sombre, faible lumière (MobileNetV2) & sandales, tableaux & faible contraste ; forme fine et sombre sur fond uni\\
+lit (MobileNetV2) & fauteuils d'angle, tapis & coussins blancs et cadre en bois, proches de l'aspect d'un matelas\\
+
+ventilateur & lampes & structure verticale avec une tête ronde au sommet\\
+montre & bijoux & petit objet métallique sur fond uni\\
+bain de bouche & produits de beauté & flacon en plastique de forme comparable\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Ces confusions s'expliquent probablement par le fait que le vecteur est global et résume \emph{toute} l'image, objet et fond (hypothèse non testée). Les remèdes envisageables sont le recadrage de l'objet avant l'extraction, des photos de requête plus variées pour mieux évaluer, et la combinaison avec un filtre de texte ou de catégorie (chapitre~6).
+
+\section{Seuil « aucun résultat pertinent »}\label{sec:seuilres}
+Pour que le site réponde « aucun résultat » face à un objet inconnu, il faut un seuil sur le score du premier résultat. L'évaluation (B4) a calibré ce seuil sur 26 photos d'objets présents au catalogue et 7 photos hors catalogue, et conclut que \textbf{le score du premier résultat ne sépare pas ces deux groupes} : la meilleure règle atteint une exactitude équilibrée de 0,69 (MobileNetV2) et 0,71 (DINOv2-Small), mais elle ne généralise pas (0,41 et 0,50 en validation croisée « un contre tous » (\emph{leave-one-out})), et elle rejetterait plus de la moitié des photos valides. Nos propres mesures sur les photos de téléphone (DINOv2-Small) vont dans le même sens : le score moyen du premier résultat est de 0,61 pour les 11 objets du catalogue contre 0,48 pour les 7 objets absents, mais les deux plages se recouvrent (de 0,47 à 0,82 contre 0,36 à 0,62).
+
+La solution retenue est donc volontairement \emph{permissive} : un seuil juste en dessous du plus bas score d'une photo valide (0,46 pour MobileNetV2, 0,31 pour DINOv2-Small). Il rejette 2 photos hors catalogue sur 7 avec MobileNetV2 et aucune avec DINOv2-Small. Ces valeurs ont été choisies sur les mêmes photos : elles ne constituent pas une estimation indépendante. Le message « aucun résultat » reste utile avec un texte sans correspondance (figure~\ref{fig:erreurs}).
+
+
+
+Pour le seuil (\code{eval/calibrate_threshold.py}), nous avons cherché la valeur qui maximise l'exactitude équilibrée entre les photos présentes et absentes du catalogue, puis estimé sa généralisation en retirant une photo à la fois. Le résultat n'étant pas meilleur que le hasard, le seuil retenu est un choix pratique et non une valeur optimale. Les jugements humains (\code{eval/judge_queries.py}) portent sur les cinq premiers résultats de chaque modèle, mélangés et présentés sans nom de modèle ni score.
+
+\section{Plan de test et résultats}
+Le plan de test reprend les scénarios de l'énoncé. Les tests ont été exécutés le 27~décembre 2026 sur un ordinateur portable de 4~Go de mémoire sous Windows~11 et sur un téléphone, avec le catalogue complet et le moteur réel. Les tests automatiques ont alors tous réussi : 77 tests Python et 13 tests de l'interface. Le tableau~\ref{tab:scen-api} présente les scénarios joués automatiquement sur l'API, et le tableau~\ref{tab:scen-man} les scénarios manuels dans le navigateur.
+
+\begin{table}[H]
+\centering\small
+\caption{Scénarios automatiques sur l'API.}
+\label{tab:scen-api}
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
+\toprule
+\textbf{ID} & \textbf{Scénario} & \textbf{Résultat}\\
+\midrule
+H1, H2 & suggestions de plusieurs catégories, différentes à chaque visite & réussi\\
+V1--V3 & images JPEG, PNG et WebP valides acceptées & réussi\\
+E1--E4 & fichier texte, trop lourd, corrompu ou vide refusé (415, 413, 422) & réussi\\
+K1, K2 & résultats triés par score, avec chaque modèle & réussi\\
+T1, T2 & recherche par texte ; mot inconnu sans résultat & réussi\\
+T3 & photo hors catalogue (montre) sans résultat & réussi\\
+R1 & pertinence par catégorie, MobileNetV2 (10/12) & \textbf{échec}\\
+R2 & pertinence par catégorie, DINOv2-Small (11/12) & \textbf{échec}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Au total, 14 scénarios sur 16 réussissent. R1 et R2 exigent au moins trois produits de la bonne catégorie parmi les cinq premiers : MobileNetV2 échoue pour l'électronique et les luminaires, DINOv2-Small pour l'électronique, qui est aussi la plus petite catégorie. Chaque catégorie n'est testée qu'avec une seule image : c'est un contrôle ponctuel, pas une mesure de précision. Pour T3, la montre faisait partie des photos ayant servi à choisir le seuil : ce n'est donc pas un test indépendant.
+
+\begin{table}[H]
+\centering\small
+\caption{Scénarios manuels, tous réussis (12 sur 12).}
+\label{tab:scen-man}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{ID} & \textbf{Scénario}\\
+\midrule
+M1--M3 & affichage de l'accueil ; import depuis l'ordinateur ; remplacement et annulation\\
+M4, M5 & mauvais type de fichier ; image de plus de 5~Mo\\
+M6, M7 & texte plus image ; fiche produit et produits similaires\\
+M8 & API arrêtée : message « Connexion impossible »\\
+M9--M11 & affichage sur ordinateur, tablette (768~px, mode de simulation) et téléphone réel\\
+M12 & prise de photo depuis le téléphone\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Conclusion}
+DINOv2-Small donne les meilleurs résultats, sur le catalogue comme sur des photos réelles. Le moteur est solide pour des objets du catalogue photographiés correctement, mais sensible à la scène et incapable de reconnaître un objet absent. Le chapitre suivant en tire les limites et les perspectives.
+
+% =====================================================================
+\chapter{Limites et perspectives}
+% =====================================================================
+\section{Introduction}
+Ce chapitre rassemble les limites que nous avons constatées, puis les améliorations que nous aurions faites avec plus de temps.
+
+\section{Limites du moteur et de l'interface}
+\begin{itemize}
+  \item \textbf{Sensibilité au fond et à la scène.} Un vecteur unique résume toute l'image : le décor semble compter autant que l'objet (chaises sur parquet confondues avec des tapis).
+  \item \textbf{Aucune notion de « hors catalogue ».} Le score du premier résultat ne sépare pas les objets présents des objets absents ; le seuil retenu est donc permissif et ne rejette presque rien. 
+  \item \textbf{Un seul vecteur par produit.} Les vues supplémentaires d'un produit ne sont pas indexées ; un produit photographié sous un angle inhabituel est plus difficile à retrouver.
+  \item \textbf{Combinaison texte et image rudimentaire.} Le texte filtre ; si aucun produit ne contient les mots saisis, il n'y a aucun résultat, même si l'image est reconnue.
+  \item \textbf{Filtre de marque.} C'est un champ de texte (nom exact), faute d'une route qui renvoie la liste des marques.
+  \item \textbf{Administration.} Un seul jeton partagé, sans comptes utilisateurs ; l'écran ne permet pas de vider la marque ou la description d'un produit existant.
+  \item \textbf{Mesures limitées.} 18 photos de téléphone prises par une seule personne avec un seul appareil ; mesures de latence faites sur un seul ordinateur, plus puissant que la cible de 4~Go de mémoire.
+\end{itemize}
+
+\section{Limites liées aux données et à l'évaluation}
+Le catalogue compte 6\,888 produits, moins que les 15\,000 à 20\,000 envisagés au départ, et provient d'un seul marché. Il n'a pas de catégorie « jouets » et son électronique se limite aux accessoires. Les prix et les stocks sont simulés. Seuls 18 produits sur 6\,888 ont une description : la recherche par texte porte donc en pratique sur le nom et la marque. Elle se fait de plus en anglais, la langue du catalogue, alors que l'interface est en français.
+
+L'évaluation a aussi ses limites. La précision de catégorie est optimiste, car les requêtes sont des images propres et le catalogue contient des variantes presque identiques. Le jeu de photos réelles est petit, les jugements viennent d'une seule personne, et le seuil a été choisi sur les photos qui servent à l'observer. Les sources des 15 photos tirées du web n'ont pas été enregistrées : elles ne sont pas publiées avec le projet.
+
+\section{Perspectives}
+\begin{itemize}
+  \item \textbf{Recadrage de l'objet} avant l'extraction (détection ou segmentation), pour réduire l'influence du fond.
+  \item \textbf{Fusion des deux modèles} (somme pondérée des similarités) ou modèle texte-image comme CLIP \cite{radford2021}, qui permettrait une vraie requête texte plus image dans un même espace.
+  \item \textbf{Indexation de toutes les vues} d'un produit, avec agrégation du meilleur score par produit.
+  \item \textbf{Détection des objets hors catalogue}, par exemple avec un seuil sur la distance au plus proche voisin calibré sur un plus grand ensemble, ou un modèle de rejet.
+  \item \textbf{Réordonnancement par la couleur} et prise en compte du retour des utilisateurs.
+  \item \textbf{Quantification en entiers 8 bits} des modèles si le serveur devait être encore plus léger ; \textbf{index approché} (HNSW) si le catalogue dépassait largement plusieurs dizaines de milliers de produits.
+  \item \textbf{Évaluation plus large} : plus de photos, plusieurs personnes et plusieurs appareils, plusieurs juges.
+\end{itemize}
+
+\section{Conclusion}
+Les limites principales viennent de la nature du vecteur global et de la petite taille des jeux de test ; elles sont connues, mesurées et ouvrent des pistes d'amélioration concrètes.
+
+% =====================================================================
+\chapitreSN{Conclusion générale}
+Nous avons réalisé \emph{Lookalike}, une application de commerce électronique qui permet de retrouver des produits à partir d'une photo. Le système repose sur un catalogue de 6\,888 produits, un vecteur de caractéristiques par produit calculé hors ligne avec MobileNetV2 ou DINOv2-Small, une recherche exacte par similarité cosinus avec FAISS, une API FastAPI et une interface React adaptée aux écrans d'ordinateur, de tablette et de téléphone. Le serveur fonctionne sur un processeur ordinaire, avec moins de 300~Mo de mémoire.
+
+L'évaluation montre que DINOv2-Small est meilleur que MobileNetV2 sur les images du catalogue (98,8\,\% de bonnes catégories en première position contre 97,2\,\%), sur nos photos de téléphone (9 sur 11 contre 7 sur 11) et dans les jugements humains. Elle met aussi en évidence les limites d'une approche par vecteur global : sensibilité à la scène, confusions entre catégories d'apparence proche, et absence de séparation nette entre objets du catalogue et objets inconnus.
+
+Ce projet nous a appris à découper un travail en contrats clairs, à faire collaborer deux parties indépendantes, à comparer des modèles sur des critères mesurables, et à regarder les échecs autant que les réussites. Les perspectives, du recadrage de l'objet à la fusion avec un modèle texte-image, constituent une suite naturelle.
+
+La partie données, API et évaluation a fourni le catalogue, le point d'accès au moteur et les mesures qui permettent de le juger. La principale difficulté a été de définir ce que veut dire « pertinent » : la seule catégorie était trop indulgente, et le score de similarité ne suffit pas à reconnaître un objet absent. Nous en retenons qu'un chiffre élevé ne vaut que par son protocole, et qu'il faut présenter les échecs avec la même précision que les réussites.
+
+% =====================================================================
+\chapitreSN{Références}
+{\renewcommand{\chapter}[2]{}% le titre est déjà posé ci-dessus
+\begin{thebibliography}{99}
+\markboth{Références}{Références}
+\bibitem{datta2008} R.~Datta, D.~Joshi, J.~Li et J.~Z.~Wang, « Image retrieval: Ideas, influences, and trends of the new age », \emph{ACM Computing Surveys}, vol.~40, n\textsuperscript{o}~2, 2008.
+\bibitem{sandler2018} M.~Sandler, A.~Howard, M.~Zhu, A.~Zhmoginov et L.-C.~Chen, « MobileNetV2: Inverted Residuals and Linear Bottlenecks », \emph{IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}, 2018.
+\bibitem{oquab2023} M.~Oquab \emph{et al.}, « DINOv2: Learning Robust Visual Features without Supervision », \emph{Transactions on Machine Learning Research}, 2024 (arXiv:2304.07193).
+\bibitem{dosovitskiy2021} A.~Dosovitskiy \emph{et al.}, « An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale », \emph{ICLR}, 2021.
+\bibitem{deng2009} J.~Deng, W.~Dong, R.~Socher, L.-J.~Li, K.~Li et L.~Fei-Fei, « ImageNet: A large-scale hierarchical image database », \emph{CVPR}, 2009.
+\bibitem{radford2021} A.~Radford \emph{et al.}, « Learning Transferable Visual Models From Natural Language Supervision » (CLIP), \emph{ICML}, 2021.
+\bibitem{johnson2019} J.~Johnson, M.~Douze et H.~Jégou, « Billion-scale similarity search with GPUs », \emph{IEEE Transactions on Big Data}, 2019.
+\bibitem{collins2022} J.~Collins \emph{et al.}, « ABO: Dataset and Benchmarks for Real-World 3D Object Understanding », \emph{CVPR}, 2022. Données : Amazon Berkeley Objects, \url{https://amazon-berkeley-objects.s3.amazonaws.com/index.html}, licence CC BY 4.0 (consulté en décembre 2026).
+\bibitem{torchvision} Documentation de TorchVision : modèles pré-entraînés (MobileNetV2, poids \code{IMAGENET1K_V2}), \url{https://pytorch.org/vision/stable/models/mobilenetv2.html}.
+\bibitem{hfdino} Modèle \code{facebook/dinov2-small}, Hugging Face, \url{https://huggingface.co/facebook/dinov2-small}.
+\bibitem{onnxrt} ONNX Runtime, documentation, \url{https://onnxruntime.ai}.
+\bibitem{fastapi} FastAPI, documentation, \url{https://fastapi.tiangolo.com}.
+\bibitem{react} React, documentation, \url{https://react.dev} ; Vite, \url{https://vite.dev} ; Tailwind CSS, \url{https://tailwindcss.com}.
+\bibitem{enonce} Énoncé du mini-projet « CBIR e-commerce », module Python pour les sciences de données, 2026/2027.
+\end{thebibliography}}
+
+% =========================== ANNEXES ================================
+\appendix
+\chapter{Guide d'installation et d'utilisation}\label{ann:install}
+\textbf{Prérequis :} Python 3.11, Node.js 18 ou plus, environ 1~Go d'espace libre.
+
+\begin{verbatim}
+# 1. Dependances Python (a la racine du projet)
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1      # Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+
+# 2. Donnees (catalogue complet + vecteurs, environ 250 Mo)
+python scripts/fetch_data.py
+copy .env.example .env            # Linux/macOS: cp .env.example .env
+
+# 3. Terminal 1 : API (port 8000)
+uvicorn api.main:create_app --factory --reload
+
+# 4. Terminal 2 : interface (port 5173)
+cd frontend
+npm install
+npm run dev                       # puis http://localhost:5173
+
+# 5. Tests
+python -m pytest -q
+cd frontend && npm test
+\end{verbatim}
+
+\chapter{Organisation du dépôt}
+\begin{verbatim}
+api/        routes FastAPI, validation, format des erreurs
+core/       moteur : preprocessing, embedding_store, onnx_embedder,
+            retrieval_engine, stub_engine
+frontend/   application React (Vite, Tailwind), tests Vitest
+scripts/    donnees, extraction des vecteurs (a2), verifications (a3, a4),
+            preparation des photos de test (a7)
+notebooks/  extraction des vecteurs sur Colab / Kaggle
+eval/       scripts d'evaluation
+docs/       contrats (OpenAPI, base, vecteurs), maquettes, resultats, tests
+tests/      suite pytest
+\end{verbatim}
+
+\end{document}

@@ -15,6 +15,14 @@
 ```
 
 ---
+### 2026-12-30 — @Oussama — B8 — Report sections (B) and cover page
+**Goal:** Add my sections to Bilal's LaTeX report and produce the final PDF.
+**Done:** report/main.tex: need analysis, data, database (ER diagram), API, wireframes, admin routes, evaluation protocol, test plan, data and evaluation limits, part B summary. New framed cover page with three logos. Images gathered in report/figures/. Branch b8/report.
+**Findings / numbers:** Checked in catalog_full.db: only 18 of 6,888 products have a description, so text search relies mostly on name and brand.
+**Problems & fixes:** Logos looked unequal despite equal boxes; the middle one is scaled up. *.jpeg is git-ignored under report/, so the phone screenshot was renamed to .jpg. Phone photo dates in TEST_QUERIES.md include 2025, so the report no longer says December 2026.
+**Decisions:** MobileNetV2 stays the default model (speed); DINOv2-Small is presented as the more accurate option, with no code change. Compiled with pdfLaTeX (TeXworks + MiKTeX).
+**Next:** REFERENCES.md check, then final integration day (fresh clone, full test plan, tag v1.0).
+
 ### 2026-12-28 — @Oussama — B3c — Admin routes and admin page pagination
 **Goal:** Add product create, update and delete to the API, keeping the search vectors in sync.
 **Done:** api/admin.py, write methods in api/repository.py, router added in api/main.py, tests/test_admin.py, numbered pagination (frontend/src/components/Pagination.jsx, pages/Admin.jsx). Branch b3/admin-routes.
